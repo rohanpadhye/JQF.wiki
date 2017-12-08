@@ -32,9 +32,9 @@ $ jqf/bin/jqf-afl-fuzz -o results_dir DateFormatterTest fuzzSimple
 
 Grab a coffee while AFL does its thing:
 
-**TODO: Paste image of AFL finding a crash**
+[[images/AFL-DateFormatter.png]]
 
-Ooh! We found a crash. Let's reproduce the test case and see what the error was.
+Ooh! We found some crashes. Let's reproduce one such test case and see what the error was.
 
 ```
 $ jqf/bin/jqf-repro DateFormatterTest fuzzSimple results_dir/crashes/id:000000
