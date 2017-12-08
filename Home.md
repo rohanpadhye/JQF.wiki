@@ -27,7 +27,7 @@ public class DateFormatterTest {
 
 Fuzz with AFL:
 ```bash
-$ jqf/bin/jqf-afl-fuzz -o results_dir DateFormatterTest fuzzSimple
+$ jqf/bin/jqf-afl-fuzz DateFormatterTest fuzzSimple
 ```
 
 Grab a coffee while AFL does its thing:
@@ -37,7 +37,7 @@ Grab a coffee while AFL does its thing:
 Ooh! We found some crashes. Let's reproduce one such test case and see what the error was.
 
 ```
-$ jqf/bin/jqf-repro DateFormatterTest fuzzSimple results_dir/crashes/id:000000
+$ jqf/bin/jqf-repro DateFormatterTest fuzzSimple fuzz-results/crashes/id:000000
 java.lang.ArrayIndexOutOfBoundsException: 127
 	at java.text.SimpleDateFormat.subFormat(SimpleDateFormat.java)
 	at java.text.SimpleDateFormat.format(SimpleDateFormat.java)
