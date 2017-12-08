@@ -1,4 +1,10 @@
-JQF is a ...
+JQF is a feedback-directed fuzz testing platform for Java. 
+
+JQF is built on top of [junit-quickcheck](https://github.com/pholser/junit-quickcheck), which itself lets you write [Quickcheck](https://en.wikipedia.org/wiki/QuickCheck)-like generators and properties in a [Junit](http://junit.org)-style test class. 
+
+Unlike quickcheck, which generates inputs using a random number generator, JQF receives feedback about the test program (such as the execution path for a given test case) that can be used to better guide input generation and reach corner cases that would not be executed by random sampling alone. Thus, JQF enables **coverage-guided mutational fuzzing**, among other things.
+
+JQF receives feedback from the program by performing on-the-fly bytecode instrumentation using the [ASM](http://asm.ow2.org) toolkit. JQF is [[quite fast|Benchmarks]], and can usually execute several hundred test cases per second for complex tests such as HTTP request parsing using Apache Tomcat and PNG decoding using Java ImageIO.
 
 # Quickstart
 
