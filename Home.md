@@ -69,7 +69,11 @@ For a JQF-centric tutorial on writing an effective fuzz target, see [[Writing a 
 
 ### Fuzzing with AFL
 
-JQF ships with out-of-the-box support for fuzzing with [American Fuzzy Lop (AFL)](http://lcamtuf.coredump.cx/afl). AFL has been used to find numerous bugs in C (and LLVM) programs using lightweight instrumentation and coverage-guided fuzzing. If you've never used AFL before, the [AFL quickstart guide](http://lcamtuf.coredump.cx/afl/QuickStartGuide.txt) may be a worthwhile read. In a nutshell, you want to run `afl-fuzz` on an *instrumented program* (known as the *target*), providing an input and output directory that respectively contain the input files to start with (known as the *seeds*) and where AFL will save the fuzzed inputs that it considers interesting (either because they found new code coverage or they resulted in a crash). JQF lets you run AFL on Java programs, so you can skip the steps relating to instrumenting C programs with `afl-gcc` or `afl-clang`. Instead, you give AFL the target program `jqf-afl`, which takes as arguments the Java test class and method that you want to fuzz. Simple enough. See [[Fuzzing Java with AFL]] for more details.
+JQF ships with out-of-the-box support for fuzzing with [American Fuzzy Lop (AFL)](http://lcamtuf.coredump.cx/afl). AFL has been used to find numerous bugs in C (and LLVM) programs using lightweight instrumentation and coverage-guided fuzzing.
+
+AFL executes an *instrumented* C program or binary in an infinite loop, collecting coverage information to guide its input generation. If the program exits abruptly (e.g. because of a segfault), then AFL marks the corresponding input as a crash.
+
+JQF provides a wrapper program called `jqf-afl-fuzz` that works similar to the program [`afl-fuzz`](http://lcamtuf.coredump.cx/afl/QuickStartGuide.txt), but invokes a JVM and runs the provided test class with JQF, which in turn instruments the application classes and provides coverage feedback to AFL. If the test fails due to an `AssertionError` or an unexpected `RunTimeException`, then JQF informs AFL that the program has crashed. See the article on [[Fuzzing Java with AFL]] for more details.
 
 ## Hacking on JQF
 
@@ -81,6 +85,6 @@ If you delve into the API exposed by JQF, you may also be interested in knowing 
 
 We want your feedback! (haha, get it? get it?) 
 
-If you've found a bug or are having trouble getting JQF to work, please open an issue on the [issue tracker](https://github.com/rohanpadhye/jqf/issues). You can also use this platform to post feature requests.
+If you've found a bug in JQF or are having trouble getting JQF to work, please open an issue on the [issue tracker](https://github.com/rohanpadhye/jqf/issues). You can also use this platform to post feature requests.
 
 If it's some sort of fuzzing emergency you can always send an email to the main developer: [Rohan Padhye](https://people.eecs.berkeley.edu/~rohanpadhye).
