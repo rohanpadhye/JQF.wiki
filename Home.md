@@ -8,8 +8,43 @@ JQF receives feedback from the program by performing on-the-fly bytecode instrum
 
 # Quickstart
 
-*TODO: Some examples of a fuzz test and a run script*
+Write a Junit-like test class annotated with `@RunWith` and write some test methods annotated with `@Fuzz`. The arguments to the test methods will be fuzzed by JQF:
 
+```java
+@RunWith(JQF.class)
+public class DateFormatterTest {
+    @Fuzz
+    public void fuzzSimple(Date date, String format) throws IllegalArgumentException, ParseException {
+        // Create a formatter using the input format
+        DateFormat df = new SimpleDateFormat(format);
+        // Serialize a Date object to a String
+        df.format(date);
+    }
+}
+```
+
+
+Fuzz with AFL:
+```bash
+$ jqf/bin/jqf-afl-fuzz -o results_dir DateFormatterTest fuzzSimple
+```
+
+Grab a coffee while AFL does its thing:
+
+**TODO: Paste image of AFL finding a crash**
+
+Ooh! We found a crash. Let's reproduce the test case and see what the error was.
+
+```
+$ jqf/bin/jqf-repro DateFormatterTest fuzzSimple results_dir/crashes/id:000000
+java.lang.ArrayIndexOutOfBoundsException: 127
+	at java.text.SimpleDateFormat.subFormat(SimpleDateFormat.java)
+	at java.text.SimpleDateFormat.format(SimpleDateFormat.java)
+	at java.text.SimpleDateFormat.format(SimpleDateFormat.java)
+	at java.text.DateFormat.format(DateFormat.java)
+```
+
+This shouldn't happen! `DateFormat.format()` does not specify that it will throw `ArrayIndexOutOfBoundsException`. Time to file a bug report :-)
 
 # More details
 
