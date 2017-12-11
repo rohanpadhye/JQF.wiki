@@ -14,7 +14,7 @@ public interface Guidance {
 The first three methods are invoked once per iteration of the main fuzzing. In pseudo-code, JQF runs the following fuzzing loop:
 ```java
 while (guidance.hasInput()) {
-    Random rng = new StreamBackedRandom(guidance.getInputStream());
+    Random rng = new StreamBackedRandom(guidance.getInput());
     Object[] args = generateInput(rng);
     try {
         runTest(args); // generates many trace events
