@@ -1,6 +1,6 @@
 JQF is a feedback-directed fuzz testing platform for Java. 
 
-JQF is built on top of [junit-quickcheck](https://github.com/pholser/junit-quickcheck), which itself lets you write [Quickcheck](https://en.wikipedia.org/wiki/QuickCheck)-like generators and properties in a [Junit](http://junit.org)-style test class. JQF enables better input generation using state-of-the-art fuzzing tools such as [AFL](http://lcamtuf.coredump.cx/afl). 
+JQF is built on top of [junit-quickcheck](https://github.com/pholser/junit-quickcheck), which itself lets you write [Quickcheck](http://www.cse.chalmers.se/~rjmh/QuickCheck/manual.html)-like generators and properties in a [Junit](http://junit.org)-style test class. JQF enables better input generation using state-of-the-art fuzzing tools such as [AFL](http://lcamtuf.coredump.cx/afl). 
 
 # Quickstart
 
@@ -63,7 +63,7 @@ Getting started with JQF is easy. It mostly uses [Apache Maven](https://maven.ap
 
 ### Writing tests
 
-JQF builds on top of [junit-quickcheck](https://github.com/pholser/junit-quickcheck), so any valid quickcheck property and input generator works with JQF. The [junit-quickcheck documentation](https://pholser.github.io/junit-quickcheck/site/0.8-alpha-7/usage/getting-started.html) is a great place to learn to write quickcheck tests and generators. Just remember to update the annotations on your test class from `@RunWith(JUnitQuickcheck.class)` to `@RunWith(JQF.class)` and the annotations on your test methods from `@Property` to `@Fuzz` if you want them to work with JQF.
+JQF builds on top of [junit-quickcheck](https://github.com/pholser/junit-quickcheck), so any valid quickcheck property and input generator works with JQF. The [junit-quickcheck documentation](https://pholser.github.io/junit-quickcheck/site/0.7/usage/getting-started.html) is a great place to learn to write quickcheck tests and generators. Just remember to update the annotations on your test class from `@RunWith(JUnitQuickcheck.class)` to `@RunWith(JQF.class)` and the annotations on your test methods from `@Property` to `@Fuzz` if you want them to work with JQF.
 
 We also have a [[JQF-centric tutorial on writing an effective fuzz target|Writing a JQF test]].
 
