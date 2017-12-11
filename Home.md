@@ -65,7 +65,7 @@ Getting started with JQF is easy. It mostly uses [Apache Maven](https://maven.ap
 
 JQF builds on top of [junit-quickcheck](https://github.com/pholser/junit-quickcheck), so any valid quickcheck property and input generator works with JQF. The [junit-quickcheck documentation](https://pholser.github.io/junit-quickcheck/site/0.8-alpha-7/usage/getting-started.html) is a great place to learn to write quickcheck tests and generators. Just remember to update the annotations on your test class from `@RunWith(JUnitQuickcheck.class)` to `@RunWith(JQF.class)` and the annotations on your test methods from `@Property` to `@Fuzz` if you want them to work with JQF.
 
-For a JQF-centric tutorial on writing an effective fuzz target, see [[Writing a JQF test]].
+We also have a [[JQF-centric tutorial on writing an effective fuzz target|Writing a JQF test]].
 
 ### Fuzzing with AFL
 
@@ -73,13 +73,13 @@ JQF ships with out-of-the-box support for fuzzing with [American Fuzzy Lop (AFL)
 
 AFL executes an *instrumented* C program or binary in an infinite loop, collecting coverage information to guide its input generation. If the program exits abruptly (e.g. because of a segfault), then AFL marks the corresponding input as a crash.
 
-JQF provides a wrapper program called `jqf-afl-fuzz` that works similar to the program [`afl-fuzz`](http://lcamtuf.coredump.cx/afl/QuickStartGuide.txt), but invokes a JVM and runs the provided test class with JQF, which in turn instruments the application classes and provides coverage feedback to AFL. If the test fails due to an `AssertionError` or an unexpected `RunTimeException`, then JQF informs AFL that the program has crashed. See the article on [[Fuzzing Java with AFL]] for more details.
+JQF provides a wrapper program called `jqf-afl-fuzz` that works similar to the program [`afl-fuzz`](http://lcamtuf.coredump.cx/afl/QuickStartGuide.txt), but invokes a JVM and runs the provided test class with JQF, which in turn instruments the application classes and provides coverage feedback to AFL. If the test fails due to an `AssertionError` or an unexpected `RunTimeException`, then JQF informs AFL that the program has crashed. Read the article on [[fuzzing Java with AFL|Fuzzing with AFL]] for more details.
 
 ## Hacking on JQF
 
-One of JQF's core features is its ease of extensibility. Although a coverage-guided fuzz-with-AFL mode is provided out of the box, you can easily change the front-end to use different types of feedback (other than branch coverage) and input generation techniques other than AFL. See [[Extending JQF: The Guidance interface]].
+One of JQF's core features is its ease of extensibility. Although a coverage-guided fuzz-with-AFL mode is provided out of the box, you can easily change the front-end to use different types of feedback (other than branch coverage) and input generation techniques other than AFL. This can be achieved by [[extending the Guidance interface|The Guidance interface]].
 
-If you delve into the API exposed by JQF, you may also be interested in knowing more about the program instrumentation that JQF uses and the way it generates trace events for use in guided fuzzing. We've outlined some key points in the article on [[Implementation details]].
+If you delve into the API exposed by JQF, you may also be interested in knowing more about the program instrumentation that JQF uses and the way it generates trace events for use in guided fuzzing. We've outlined some key points in the article on [[implementation details|Implementation details]].
 
 # Contact the developers
 
