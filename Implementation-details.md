@@ -20,3 +20,28 @@ By matching call and return events, JQF builds a shadow call stack per-thread. T
 For maximizing performance, JQF maintains a shadow thread for each application thread, called a *tracer*. A tracer processes the bytecode instructions executed by its application thread and emits the appropriate trace events to the `Guidance` instance in a coherent sequence. 
 
 The static methods invoked by the injected code in application threads put these instructions on thread-local queues, which are shared only with the thread's own tracer. These queues are implemented as a [lock-free single-producer single-consumer circular buffers with busy waiting](https://github.com/rohanpadhye/jqf/blob/master/instrument/src/main/java/edu/berkeley/cs/jqf/instrument/util/FastBlockingQueue.java) -- this is only guaranteed to be deadlock-free if the producer and consumer thread are fixed and distinct, which is true for JQF because the producer is always the application thread and the consumer is always its shadow thread. 
+
+# AFL front-end
+
+AFL is designed to perform coverage-guided fuzzing of C programs that take input through a file or STDIN. AFL communicates with target programs using a 256KB shared memory region called `trace_bits`, which is a map of 2<sup>16</sup> keys to 8-bit counters. AFL instruments the target program such that on each basic block transition (i.e. control-flow graph edge), the program increments the 8-bit counter corresponding to the key associated with that edge (this association is done statically at instrumentation time). The AFL fuzzing loop is roughly as follows:
+
+```c
+u8* trace_bits = create_shared_memory();
+while(1) {
+  input = generate_next_input();
+  run_target(input);
+  if (has_new_bits(trace_bits)) {
+    save_input(input);
+  }
+}
+```
+
+Where `has_new_bits` is a side-effecting function that returns true only if `trace_bits` has new non-zero bits as compared to the union of all bits seen cumulatively in all the previous iterations.
+
+## AFL-JQF proxy
+
+The AFL integration in JQF is via a [proxy program](https://github.com/rohanpadhye/jqf/blob/master/fuzz/src/main/c/afl-proxy.c) that sits in between AFL and JQF and communicates with each of them.
+
+The proxy masquerades as a target C program to AFL, in that running the proxy with some input causes the `trace_bits` to be updated. However, instead of being an AFL-instrumented C program, the proxy is in fact just a mediator that communicates with [`AFLGuidance`](https://rohanpadhye.github.io/jqf/apidocs/edu/berkeley/cs/jqf/fuzz/guidance/AFLGuidance.html) using FIFO pipes.
+
+The `AFLGuidance` instance [[registers a callback with JQF|The Guidance interface]] to handle trace events by updating its own copy of `trace_bits`, which are then sent to the proxy whenever `Guidance#handleResult()` is invoked. The proxy in turn updates the shared memory region and signals to AFL that a run is complete. The method `Guidance#hasInput()` blocks until the proxy receives input from AFL. If a test run results in a FAILURE (e.g. due to an assertion error), then JQF informs the proxy as such, which fakes a *segmentation fault* signal to AFL; thus, AFL marks the input as a *crash* and saves it for further analysis.
