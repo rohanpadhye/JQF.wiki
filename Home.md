@@ -57,7 +57,15 @@ JQF receives feedback from the program by performing on-the-fly bytecode instrum
 
 ## Building JQF
 
-Getting started with JQF is easy. It mostly uses [Apache Maven](https://maven.apache.org) to manage its build infrastructure. The [README](https://github.com/rohanpadhye/jqf/blob/master/README.md) typically has the most up-to-date instructions on requirements as well as instructions to compile and run.
+
+To build JQF, you need Maven (`mvn`) and GNU Make (`make`) installed and on your path. 
+
+Clone the JQF repo and run `setup.sh`.
+
+```bash
+git clone https://github.com/rohanpadhye/jqf
+jqf/setup.sh 
+```
 
 ## Using JQF
 
