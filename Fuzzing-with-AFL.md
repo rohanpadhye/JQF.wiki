@@ -40,7 +40,7 @@ jqf/bin/jqf-afl-fuzz
 The program `jqf-afl-fuzz` is a wrapper around the program `afl-fuzz` that comes with AFL. The wrapper allows you to specify the classpath of your Java tests and then just the test class and method instead of having to invoke the JVM yourself. You can always pass additional options to the JVM (e.g. system properties) using the environment variable `JVM_OPTIONS`.
 
 ```
-Usage: ./bin/jqf-afl-fuzz [options] TEST_CLASS TEST_METHOD
+Usage: jqf-afl-fuzz [options] TEST_CLASS TEST_METHOD
 Options: 
   -c JAVA_CLASSPATH  Classpath used to find your test classes (default is '.')
   -i AFL_INPUT_DIR   Seed inputs for AFL (default is a few seeds of random data)
@@ -73,14 +73,25 @@ The wrapper first performs a pilot run without AFL to ensure that you have set-u
 > Pilot run success! Launching AFL now...
 ```
 
-And then the [AFL status screen](https://github.com/rohanpadhye/jqf/wiki/images/AFL-DateFormatter.png) as it fuzzes your program. Good luck!
+And then the [AFL status screen](https://github.com/rohanpadhye/jqf/wiki/images/AFL-DateFormatter.png) as it fuzzes your program. Good luck! AFL will save the inputs that increase code coverage as well as crashes in the directory `fuzz-results` (unless you specify a different output directory using the `-o` option).
 
 # Analyzing crashes (and other fuzzed inputs)
 
-*TODO*: Talk about how to replay an input using `jqf-repro` and `Fuzz(repro=)`.
+You can reproduce one or more inputs found by AFL using the program `jqf-repro`:
 
-# Troubleshooting
+```
+jqf/bin/jqf-afl-repro -c tests MyTest fuzzThis fuzz-results/crashes/*
+```
 
-*TODO*: Talk about common issues with not seeing any coverage and using `scripts/janala.conf` or `jqf-repro -i` to debug instrumentation.
+The repro script will re-execute the test method with the provided inputs, and print exception stacktraces, if any, on the standard error stream. 
+
+If you would like to examine the execution in more detail, you can also modify the `@Fuzz` annotation to specify the input files to repro; this is useful if you want to perform step-through debugging in an IDE such as IntelliJ or Eclipse, as the `@Fuzz` tests can usually be run at the click of a button (since they are JUnit tests).
+
+```java
+@Fuzz(repro=fuzz-results/crashes/id:000001)
+public void fuzzSimple(...) {
+   ...
+}
+```
 
 
