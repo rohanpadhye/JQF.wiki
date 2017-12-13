@@ -1,4 +1,4 @@
-This is an _incomplete_ list of the bugs found using JQF. Feel free to add to this list if you find more bugs in open-source projects using JQF.
+This is a (possibly incomplete) list of the bugs found using JQF. Feel free to add to this list if you find more bugs in open-source projects using JQF.
 
 # Security Issues
 
@@ -18,7 +18,7 @@ This is an _incomplete_ list of the bugs found using JQF. Feel free to add to th
 - [JDK-8191109](https://bugs.openjdk.java.net/browse/JDK-8191109): PngReader throws NegativeArraySizeException in parse_iCCP_chunk when keyword length exceeds chunk size
 - [JDK-8191174](https://bugs.openjdk.java.net/browse/JDK-8191174): PngReader throws undocumented llegalArgumentException with message "Pixel stride times width must be <= scanline stride"
 - [JDK-8191073](https://bugs.openjdk.java.net/browse/JDK-8191073): JpegImageReader throws IndexOutOfBoundsException when reading malformed header
-- (under review): SimpleDateFormat throws ArrayIndexOutOfBoundsException in subFormat()
+- [JDK-8193444](https://bugs.openjdk.java.net/browse/JDK-8193444): SimpleDateFormat throws ArrayIndexOutOfBoundsException when format contains long sequences of unicode characters
 
 ## Apache Commons
 
