@@ -17,7 +17,7 @@ By matching call and return events, JQF builds a shadow call stack per-thread. T
 
 ## High-performance queues
 
-For maximizing performance, JQF maintains a shadow thread for each application thread, called a *tracer*. A tracer processes the bytecode instructions executed by its application thread and emits the appropriate trace events to the `Guidance` instance in a coherent sequence. 
+For maximizing performance, JQF maintains a shadow thread for each application thread, called a [*tracer*](https://rohanpadhye.github.io/jqf/apidocs/edu/berkeley/cs/jqf/instrument/tracing/ThreadTracer.html). A tracer processes the bytecode instructions executed by its application thread and emits the appropriate trace events to the `Guidance` instance in a coherent sequence. 
 
 The static methods invoked by the injected code in application threads put these instructions on thread-local queues, which are shared only with the thread's own tracer. These queues are implemented as a [lock-free single-producer single-consumer circular buffers with busy waiting](https://github.com/rohanpadhye/jqf/blob/master/instrument/src/main/java/edu/berkeley/cs/jqf/instrument/util/FastBlockingQueue.java) -- this is only guaranteed to be deadlock-free if the producer and consumer thread are fixed and distinct, which is true for JQF because the producer is always the application thread and the consumer is always its shadow thread. 
 
