@@ -1,12 +1,5 @@
 This is a (possibly incomplete) list of the bugs found using JQF. Feel free to add to this list if you find more bugs in open-source projects using JQF.
 
-# Security Issues
-
-- CVE-????: Partial denial-of-service vulnerability in OpenJDK 9
-  - *Confirmed by Oracle and pending fix*
-
-# Bugs
-
 ## OpenJDK
 
 - [JDK-8190332](https://bugs.openjdk.java.net/browse/JDK-8190332): PngReader throws NegativeArraySizeException when width is too large
