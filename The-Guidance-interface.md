@@ -14,10 +14,13 @@ public interface Guidance {
 The first three methods are invoked once per iteration of the main fuzzing. In pseudo-code, JQF runs the following fuzzing loop:
 ```java
 while (guidance.hasInput()) {
+    // Create a pseudo-random-number generator from the input file
     Random rng = new StreamBackedRandom(guidance.getInput());
+    // Generate the args to the test function using QuickCheck and custom RNG
     Object[] args = generateInput(rng);
     try {
-        runTest(args); // generates many trace events
+        // Execute the test with generated inputs (i.e. args)
+        runTest(args); // this generates many trace events
         guidance.handleResult(SUCCESS, null);
     } catch (AssumptionViolatedException e) {
         guidance.handleResult(INVALID, e);
