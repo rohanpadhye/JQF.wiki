@@ -4,7 +4,7 @@ Let's get this out of the way first.
 
 ## OS
 
-JQF's integration with AFL has been tested on MacOS and Ubuntu, though it should work on any other linux-based system too. If you have a unix-based system where JQF-AFL does not work as intended, please raise an issue.
+JQF's integration with AFL has been tested on MacOS and Ubuntu, though it should work on any other linux-based systems too. If you have a unix-based system where JQF-AFL does not work as intended, please raise an issue.
 
 ## Installing AFL
 
