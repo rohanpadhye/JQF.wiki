@@ -27,11 +27,17 @@ JQF requires at least AFL version 2.31b to work, though something more recent is
 - look for the program `afl-fuzz` in the directory specified by the environment variable `AFL_DIR`.
 
 The most common way to get started with JQF is to type in `bash`:
-```
+```bash
+# Clone and build AFL
 git clone https://github.com/mcarpenter/afl && (cd afl && make)
+
+# Set AFL directory location
 export AFL_DIR=$(pwd)/afl
 
-git clone https://github.com/rohanpadhye/jqf && (cd jqf && ./scripts/setup.sh)
+# Clone and build JQF
+git clone https://github.com/rohanpadhye/jqf && jqf/setup.sh
+
+# Run JQF-AFL
 jqf/bin/jqf-afl-fuzz
 ```
 
