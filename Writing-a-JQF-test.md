@@ -5,6 +5,40 @@ JQF builds on [junit-quickcheck](https://github.com/pholser/junit-quickcheck), s
 - Test methods must be annotated with `@Fuzz` instead of `@Property`. The `@Property` annotation allowed setting several configuration parameters such as the number of trials or the random seed to use; in JQF, we defer the running of the fuzzing loop to a separately configurable front-end. For example, when [[using AFL|Fuzzing with AFL]] as the front-end, the fuzzing loop runs infinitely unless the AFL process is killed by an external user.
 - Test classes must be annotated with `@RunWith(JQF.class)` instead of `@RunWith(JunitQuickcheck.class`). However, class `JQF` extends `JunitQuickcheck`, so a JQF test class can have a mix of JQF `@Fuzz` targets, Quickcheck `@Property` tests and classic Junit `@Test` methods without any arguments. All of these can be part of your standard project test suite. By default, JQF uses [NoGuidance](https://rohanpadhye.github.io/jqf/apidocs/edu/berkeley/cs/jqf/fuzz/guidance/NoGuidance.html) for 100 trials, which is basically the same as vanilla quickcheck.
 
+## Adding Dependencies to JQF
+
+You'll of course need to add JQF as a dependency to your tests
+
+### Command-line
+
+Use the handy script `classpath.sh` that expands to the JQF classpath needed to compile your tests.
+
+```bash
+# Assume you have a test class `MyClass` in the directory `tests/`
+javac -sourcepath tests -cp $(jqf/scripts/classpath.sh) tests/MyTest.java
+```
+### Maven
+
+If you `mvn install` JQF from the JQF directory then you'll have the snapshot in your local repository which you can now import in your custom project as follows:
+
+```xml
+
+    <dependencies>
+        <dependency>
+            <groupId>edu.berkeley.cs</groupId>
+            <artifactId>jqf-fuzz</artifactId>
+            <version>1.0-SNAPSHOT</version>
+        </dependency>
+        <dependency>
+            <groupId>edu.berkeley.cs</groupId>
+            <artifactId>jqf-instrument</artifactId>
+            <version>1.0-SNAPSHOT</version>
+        </dependency>
+    </dependencies>
+```
+
+We are still working on making a release to Maven central so that you won't have to install locally.
+
 ## Sample tests
 
 ```java
