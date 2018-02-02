@@ -7,15 +7,15 @@ JQF builds on [junit-quickcheck](https://github.com/pholser/junit-quickcheck), s
 
 ## Adding Dependencies to JQF
 
-You'll of course need to add JQF as a dependency to your tests
+You'll of course need to add JQF as a dependency to your test classes. You can either add that manually or using Maven.
 
 ### Command-line
 
 Use the handy script `classpath.sh` that expands to the JQF classpath needed to compile your tests.
 
 ```bash
-# Assume you have a test class `MyClass` in the directory `tests/`
-javac -sourcepath tests -cp $(jqf/scripts/classpath.sh) tests/MyTest.java
+# Assume you have a test class in `MyTest.java`
+javac -cp $(jqf/scripts/classpath.sh) MyTest.java
 ```
 ### Maven
 
@@ -74,6 +74,9 @@ public class NumberParsingTest {
     }
 }
 ```
+
+
+Note: These examples show tests that stress JDK classes but instrumentation of `java.lang` and `java.util` classes is disabled by default to improve performance. 
 
 ## `Assume`, `Assert` and `throws`
 
