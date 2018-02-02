@@ -54,7 +54,6 @@ Options:
   -x AFL_DICT        Provide a dictionary to AFL (default is no dictionary)
   -T AFL_TITLE       Customize title banner (default is TEST_CLASS#TEST_METHOD)
   -m MEM_LIMIT       Set a memory limit in MB (default is 8192)
-  -d                 Run AFL in fidgety mode (i.e. skip deterministic mutations)
 ```
 
 The wrapper program takes arguments similar to `afl-fuzz`, for specifying the seed directory, results directory and other relevant AFL options.
