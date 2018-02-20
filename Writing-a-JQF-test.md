@@ -43,90 +43,57 @@ We are still working on making a release to Maven central so that you won't have
 
 ## Sample tests
 
-```java
-@RunWith(JQF.class)
-public class SortTest {
-    @Fuzz
-    public void checkSorted(Integer[] items) {
-        // Sort using TimSort
-        Arrays.sort(items);
+Look at some [examples](https://github.com/rohanpadhye/jqf/tree/master/examples/src/test/java/edu/berkeley/cs/jqf/examples) bundled with JQF for sample tests.
 
-        // Assert sorted
-        for (int i = 1; i < items.length; i++) {
-            Assert.assertTrue(items[i-1] <= items[i]);
-        }
-    }
-}
-```
+Let's walk through some examples here.
+
+### [JDK DateTimeFormatter](https://github.com/rohanpadhye/jqf/blob/master/examples/src/test/java/edu/berkeley/cs/jqf/examples/jdk/DateFormatterTest.java)
 
 ```java
 @RunWith(JQF.class)
-public class NumberParsingTest {
+public class DateFormatterTest {
     @Fuzz
-    public void fuzzParseFloat(String input) throws NumberFormatException {
-         Float.parseFloat(input);
+    public void fuzzLocalDateTime(String date, String pattern) throws IllegalArgumentException, DateTimeParseException {
+        LocalDateTime.parse(date, DateTimeFormatter.ofPattern(pattern));
     }
+}
+```
 
+JQF will generate the `date` and `pattern` automatically. Anything listed in the `throws` clause is assumed to be normal, i.e. we expect those exceptions to be thrown by our code, so they will not be marked as failures. Any other exceptions (e.g. `ArrayIndexOutOfBoundsException` or `NullPointerException`) will be marked as failures.
+
+### [JDK ImageIO - PNG parsing](https://github.com/rohanpadhye/jqf/blob/master/examples/src/test/java/edu/berkeley/cs/jqf/examples/imageio/PngReaderTest.java)
+
+```java
+
+@RunWith(JQF.class)
+public class PngReaderTest {
     @Fuzz
-    public void fuzzParseInt(String input, 
-                             @InRange(minInt=Character.MIN_RADIX, 
-                                      maxInt=Character.MAX_RADIX) int radix) 
-            throws NumberFormatException {
-        Integer.parseInt(input, radix);
+    public void read(ImageInputStream input) throws IOException {
+        // Decode image from input stream
+        reader.setInput(input);
+        // Bound dimensions
+        Assume.assumeTrue(reader.getHeight(0) < 1024);
+        Assume.assumeTrue(reader.getWidth(0) < 1024);
+        // Parse PNG
+        reader.read(0);
     }
 }
 ```
 
+JQF generates the `ImageInputStream` automatically (using the registered [ImageInputStreamGenerator](https://github.com/rohanpadhye/jqf/blob/master/examples/src/main/java/edu/berkeley/cs/jqf/examples/imageio/ImageInputStreamGenerator.java)).
 
-Note: These examples show tests that stress JDK classes but instrumentation of `java.lang` and `java.util` classes is disabled by default to improve performance. 
+If a generated input stream leads to a very large input, the `assume` statements will fail and JQF will discard those inputs. Any exceptions other than `IOException` thrown from the parser are considered failures.
 
-## `Assume`, `Assert` and `throws`
-
-The `throws` clause can be used to specify which exceptions the test method expects to throw under normal circumstances. Examples include checked exceptions when parsing malformed or otherwise invalid input data. If an expected exception is thrown, then JQF will mark the test run as a *SUCCESS*, similar to if the test method returned normally without any exceptions.
-
-```java
-@Fuzz
-public void fuzzParseInt(String input) throws NumberFormatException {
-    Integer.parseInt(input);
-}
-````
-
-The `Assume` class from Junit can be used to make assumptions about input values generated when using JQF. If a generated input leads to an assumption violation, it signals to JQF that this trial is invalid and that another input should be generated. 
+### [Maven - ModelReader](https://github.com/rohanpadhye/jqf/blob/master/examples/src/test/java/edu/berkeley/cs/jqf/examples/maven/ModelReaderTest.java)
 
 ```java
-@Fuzz
-public void fuzzParseInt(String input) {
-    assumeThat(input.length(), greaterThan(0));
-    assumeTrue(Character.isDigit(input.charAt(0));
-    Integer.parseInt(input); // Should not throw NumberFormatException
-}
-```
-
-The `Assert` class from Junit can be used to make strong assertions about the results of applying application-specific operations on generated input data. If an assertion is violated, then JQF will mark the test run as a *FAILURE*.
-
-```java
-@Fuzz
-public void fuzzParseInt(String input) {
-    assumeThat(input.length(), greaterThan(0));
-    assumeTrue(Character.isDigit(input.charAt(0));
-    // If first char is a digit, then number cannot be negative
-    int x = Integer.parseInt(input); 
-    assertThat(x, greaterThanOrEqual(0));
-}
-```
-
-If the test method throws a run-time exception that is not listed in the `throws` clause, then JQF will mark such a test execution as a *FAILURE*. If your test involves invoking methods that throw checked exceptions but if you do not expect such an exception to be thrown, then it is better to wrap it and throw an unchecked runtime exception instead, so that JQF will catch it:
-
-```java
-@Fuzz
-public void canReadFromByteArray(String str) {
-    assumeThat(str.length(), greaterThan(0));
-    InputStream in = new ByteArrayInputStream(str.getBytes());
-    try {
-        in.read();
-    } catch (IOException e) {
-        throw new RuntimeException("Should not happen", e);
+@RunWith(JQF.class)
+public class ModelReaderTest {
+    @Fuzz
+    public void testWithGenerator(@From(XmlDocumentGenerator.class) @Dictionary("dictionaries/maven-model.dict") Document dom) throws IOException {
+        testWithSequence(XmlDocumentGenerator.documentToInputStream(dom));
     }
 }
 ```
 
+We explicitly tell JQF to use the XmlDocumentGenerator to generate XML DOM objects and then test Maven's `pom.xml` parsing routine. We also provide a dictionary file to the generator that contains many tag names scraped from the Maven Model description.
