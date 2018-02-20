@@ -1,3 +1,5 @@
+*Some of these details are out of date, especially due to the decision to [abolish shadow threads in favor of synchronous tracing](https://github.com/rohanpadhye/jqf/commit/e88c800dfd457241b05026e98bd6d9358410c42d)*.
+
 # Instrumentation
 
 JQF uses the [ASM](http://asm.ow2.org) toolkit to instrument Java bytecode on-the-fly as classes are loaded by the JVM. JQF uses a heavily modified version of the [janala2](https://github.com/ksen007/janala2) classes, originally developed by Koushik Sen for performing concolic execution of Java programs.
