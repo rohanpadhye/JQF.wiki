@@ -58,7 +58,7 @@ JQF receives feedback from the program by performing on-the-fly bytecode instrum
 ## Building JQF
 
 
-To build JQF, you need Maven (`mvn`) and GNU Make (`make`) installed and on your path. 
+To build JQF, you need Maven (`mvn`) and GNU Make (`make`) installed and on your path. You also need to use a recent version of Java (either Java8u121 and above or Java 9.0.1 and above).
 
 Clone the JQF repo and run `setup.sh`.
 
