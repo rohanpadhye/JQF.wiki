@@ -1,6 +1,6 @@
 # Requirements
 
-Let's get this out of the way first.
+Let's get this out of the way first. There are some additional requirements to using AFL with JQF apart from [what is required to build JQF](https://github.com/rohanpadhye/jqf/wiki#building-jqf).
 
 ## OS
 
