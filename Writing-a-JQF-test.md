@@ -5,7 +5,7 @@ JQF builds on [junit-quickcheck](https://github.com/pholser/junit-quickcheck), s
 - Test methods must be annotated with `@Fuzz` instead of `@Property`. The `@Property` annotation allowed setting several configuration parameters such as the number of trials or the random seed to use; in JQF, we defer the running of the fuzzing loop to a separately configurable front-end. For example, when [[using AFL|Fuzzing with AFL]] as the front-end, the fuzzing loop runs infinitely unless the AFL process is killed by an external user.
 - Test classes must be annotated with `@RunWith(JQF.class)` instead of `@RunWith(JunitQuickcheck.class`). However, class `JQF` extends `JunitQuickcheck`, so a JQF test class can have a mix of JQF `@Fuzz` targets, Quickcheck `@Property` tests and classic Junit `@Test` methods without any arguments. 
 
-All JQF tests can be part of your standard unit test suite. By default, JQF uses [NoGuidance](https://rohanpadhye.github.io/jqf/apidocs/edu/berkeley/cs/jqf/fuzz/guidance/NoGuidance.html) for 100 trials, which is basically the same as standard quickcheck (i.e. random values without any feedback), and therefore runs very fast. The same tests can later be run with feedback (such as [AFLGuidance](https://rohanpadhye.github.io/jqf/apidocs/edu/berkeley/cs/jqf/fuzz/guidance/AFLGuidance.html) -- see [[fuzzing with AFL]]) if you have more time.
+All JQF tests can be part of your standard unit test suite. By default, JQF uses [NoGuidance](https://rohanpadhye.github.io/jqf/apidocs/edu/berkeley/cs/jqf/fuzz/guidance/NoGuidance.html) for 100 trials, which is basically the same as standard quickcheck (i.e. random values without any feedback), and therefore runs very quickly as part of the standard build lifecycle. The same tests can later be run with feedback (such as [AFLGuidance](https://rohanpadhye.github.io/jqf/apidocs/edu/berkeley/cs/jqf/fuzz/guidance/AFLGuidance.html) -- see [[fuzzing with AFL]]) if you have more time.
 
 ## Adding Dependencies to JQF
 
@@ -59,7 +59,7 @@ public class DateFormatterTest {
 }
 ```
 
-JQF will generate the `date` and `pattern` automatically. Anything listed in the `throws` clause is assumed to be normal, i.e. we expect those exceptions to be thrown by our code, so they will not be marked as failures. Any other exceptions (e.g. `ArrayIndexOutOfBoundsException` or `NullPointerException`) will be marked as failures.
+Here, we test the date formatting logic in the `java.time` package. JQF will generate the `date` and `pattern` automatically. Anything listed in the `throws` clause is assumed to be normal, i.e. we expect those exceptions to be thrown by our code, so they will not be marked as failures. Any other exceptions (e.g. `ArrayIndexOutOfBoundsException` or `NullPointerException`) will be marked as failures.
 
 ### [JDK ImageIO - PNG parsing](https://github.com/rohanpadhye/jqf/blob/master/examples/src/test/java/edu/berkeley/cs/jqf/examples/imageio/PngReaderTest.java)
 
@@ -90,10 +90,17 @@ If a generated input stream leads to a very large input, the `assume` statements
 @RunWith(JQF.class)
 public class ModelReaderTest {
     @Fuzz
+    public void testWithSequence(InputStream in) throws IOException {
+        ModelReader reader = new DefaultModelReader();
+        Model model = reader.read(in, null);
+        Assert.assertNotNull(model);
+    }
+
+    @Fuzz
     public void testWithGenerator(@From(XmlDocumentGenerator.class) @Dictionary("dictionaries/maven-model.dict") Document dom) throws IOException {
         testWithSequence(XmlDocumentGenerator.documentToInputStream(dom));
     }
 }
 ```
 
-We explicitly tell JQF to use the XmlDocumentGenerator to generate XML DOM objects and then test Maven's `pom.xml` parsing routine. We also provide a dictionary file to the generator that contains many tag names scraped from the Maven Model description.
+In this example, we test Apache Maven's parsing of the `pom.xml` file. We can either make JQF provide a sequence of characters in an `InputStream`, which is the first variant -- `testWithSequence` -- or we can explicitly provide a generator of valid XML files using the W3C DOM API, the [XmlDocumentGenerator](https://github.com/rohanpadhye/jqf/blob/master/examples/src/main/java/edu/berkeley/cs/jqf/examples/XmlDocumentGenerator.java), and then test the Maven POM parsing in `testWithGenerator`. For the DOM generator, we also provide a dictionary file comprising of literal strings scraped from the `MavenXpp3Reader` class.
