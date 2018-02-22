@@ -54,6 +54,7 @@ Options:
   -x AFL_DICT        Provide a dictionary to AFL (default is no dictionary)
   -T AFL_TITLE       Customize title banner (default is TEST_CLASS#TEST_METHOD)
   -m MEM_LIMIT       Set a memory limit in MB (default is 8192)
+  -v                 Enable verbose logging (in file 'jqf.log')
 ```
 
 The wrapper program takes arguments similar to `afl-fuzz`, for specifying the seed directory, results directory and other relevant AFL options.
@@ -79,6 +80,14 @@ The wrapper first performs a pilot run without AFL to ensure that you have set-u
 ```
 
 And then the [AFL status screen](https://github.com/rohanpadhye/jqf/wiki/images/AFL-DateFormatter.png) as it fuzzes your program. Good luck! AFL will save the inputs that increase code coverage as well as crashes in the directory `fuzz-results` (unless you specify a different output directory using the `-o` option).
+
+## Troubleshooting
+
+If the pilot run fails, you should see a stacktrace of the exception that caused this on the screen. Typical reasons for the pilot run failing is providing a wrong or misspelt class name or method name, or providing an incorrect classpath, resulting in a `ClassNotFoundException`.
+
+You can also use the `-v` option with `jqf-afl-fuzz` to make JQF dump logs of certain things in the file `jqf.log`, such as the bytecode instrumentation of class files. You will see any errors due to instrumentation in this file, along with anything your test classes write to STDOUT or STDERR.
+
+If you cannot see any errors or the error does not seem to be your fault, please open a [GitHub issue](https://github.com/rohanpadhye/jqf/issues).
 
 # Analyzing crashes (and other fuzzed inputs)
 
