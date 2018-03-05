@@ -43,7 +43,7 @@ jqf/bin/jqf-afl-fuzz
 
 # Running `jqf-afl-fuzz`
 
-The program `jqf-afl-fuzz` is a wrapper around the program `afl-fuzz` that comes with AFL. The wrapper allows you to specify the classpath of your Java tests and then just the test class and method instead of having to invoke the JVM yourself. You can always pass additional options to the JVM (e.g. system properties) using the environment variable `JVM_OPTIONS`.
+The program `jqf-afl-fuzz` is a wrapper around the program `afl-fuzz` that comes with AFL. The wrapper allows you to specify the classpath of your Java tests and then just the test class and method instead of having to invoke the JVM yourself. You can always pass additional options to the JVM (e.g. system properties) using the environment variable `JVM_OPTS`.
 
 ```
 Usage: jqf-afl-fuzz [options] TEST_CLASS TEST_METHOD
