@@ -102,7 +102,7 @@ The repro script will re-execute the test method with the provided inputs, and p
 If you would like to examine the execution in more detail, you can also modify the `@Fuzz` annotation to specify the input files to repro; this is useful if you want to perform step-through debugging in an IDE such as IntelliJ or Eclipse, as the `@Fuzz` tests can usually be run at the click of a button (since they are JUnit tests).
 
 ```java
-@Fuzz(repro=fuzz-results/crashes/id:000001)
+@Fuzz(repro="fuzz-results/crashes/id:000001")
 public void fuzzSimple(...) {
    ...
 }
