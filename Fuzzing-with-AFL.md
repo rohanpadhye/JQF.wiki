@@ -18,7 +18,7 @@ Before using JQF to fuzz your Java programs with [AFL](lcamtuf.coredump.cx/afl),
   - `apt-get install afl` on Ubuntu/Debian  (*check version; see below*)
   - `brew install afl-fuzz` on MacOS with Homebrew
 
-JQF requires at least AFL version 2.31b to work, though something more recent is preferred (JQF has been tested with AFL 2.51b at the time of the writing).
+JQF requires at least AFL version 2.31b to work, though something more recent is preferred (JQF has been tested with AFL 2.51b at the time of this writing).
 
 ## Setting AFL_DIR
 
