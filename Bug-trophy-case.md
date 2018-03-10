@@ -14,6 +14,17 @@ This is a (possibly incomplete) list of the bugs found using JQF. Feel free to a
 - [JDK-8193444](https://bugs.openjdk.java.net/browse/JDK-8193444): SimpleDateFormat throws ArrayIndexOutOfBoundsException when format contains long sequences of unicode characters
 - [JDK-8193877](https://bugs.openjdk.java.net/browse/JDK-8193877): DateTimeFormatterBuilder throws ClassCastException when using padding
 
+## Google Closure Compiler
+
+- [google/closure-compiler#2842](https://github.com/google/closure-compiler/issues/2842): IllegalStateException in VarCheck: Unexpected variable
+- [google/closure-compiler#2843](https://github.com/google/closure-compiler/issues/2843): NullPointerException when using Arrow Functions in dead code 
+
 ## Apache Commons
 
 - [COMPRESS-424](https://issues.apache.org/jira/browse/COMPRESS-424): BZip2CompressorInputStream throws ArrayIndexOutOfBoundsException(s) when decompressing malformed input
+- [LANG-1385](https://issues.apache.org/jira/browse/LANG-1385): StringIndexOutOfBoundsException in NumberUtils.createNumber
+
+## Apache Maven
+
+- [codehaus-plexus/plexus-utils#34](https://github.com/codehaus-plexus/plexus-utils/issues/34): NullPointerException in MXParser
+- [MNG-6374](https://issues.apache.org/jira/browse/MNG-6374): ModelBuilder hangs with malformed pom.xml
