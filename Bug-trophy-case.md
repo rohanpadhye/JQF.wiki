@@ -31,5 +31,5 @@ This is a (possibly incomplete) list of the bugs found using JQF. Feel free to a
 
 ## Apache Maven
 
-- [codehaus-plexus/plexus-utils#34](https://github.com/codehaus-plexus/plexus-utils/issues/34): NullPointerException in MXParser
+- [MNG-6375](https://issues.apache.org/jira/browse/MNG-6375): NullPointerException when pom.xml has incomplete XML tag
 - [MNG-6374](https://issues.apache.org/jira/browse/MNG-6374): ModelBuilder hangs with malformed pom.xml
