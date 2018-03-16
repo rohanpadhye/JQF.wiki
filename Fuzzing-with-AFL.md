@@ -110,4 +110,4 @@ public void fuzzSimple(...) {
 
 # A note on multi-threading
 
-jqf-afl-fuzz currently does not like multi-threading. Although multi-threaded programs will work just fine, only the coverage in the main thread will be reported back to AFL. Make sure that the functionality you want to fuzz/test is in the main thread. Also, make sure to `Thread.join` with any newly created threads before returning from the test method, to prevent resource leaks.
+Multi-threaded tests can be difficult to work with. If your test method spawns new threads to do work, make sure to synchronize with these threads before returning (e.g. using `Thread.join()`). If a worker thread continues to run after the test method returns, then its code coverage can spill onto subsequent trials (with different inputs) and the fuzzing session will become unreliable.
