@@ -61,8 +61,14 @@ The wrapper program takes arguments similar to `afl-fuzz`, for specifying the se
 
 Let's assume you have written a standalone JQF test (class `MyTest` with test method `fuzzThis`) in a directory called `tests`:
 ```bash
-mkdir tests && vi tests/MyTest.java  # See article on 'Writing a JQF test'
+ls tests
+> MyTest.java
+
 javac -sourcepath tests -cp $(jqf/scripts/classpath.sh) tests/MyTest.java
+
+
+ls tests
+> MyTest.java MyTest.class
 ```
 
 In this example, we use the handy script `jqf/scripts/classpath.sh` that expands to the classpath containing the JQF classes and its dependencies, so that your test compiles. In most situations, however, you would want to create tests inside your maven or gradle projects and simply add a dependency on JQF in your `pom.xml` or `build.gradle`. See [[Writing a JQF test]] for more details.
