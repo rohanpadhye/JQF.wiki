@@ -2,14 +2,20 @@
 
 These experiments were run on a single-core of an Intel(R) Core(TM) i7-5930K CPU @ 3.50GHz with 16GB RAM running Ubuntu 14.04.
 
-## `java.util.SimpleDateFormat#format`
+## JDK - Formatting Dates using `java.text.SimpleDateFormat`
+
+See [`DateFormatterTest#fuzzSimple`](https://github.com/rohanpadhye/jqf/blob/master/examples/src/test/java/edu/berkeley/cs/jqf/examples/jdk/DateFormatterTest.java)
 
 [[images/execs-date.png]]
 
-## Apache Struts URL validation
+## Apache Maven - Parsing `pom.xml` input to internal project model
 
-[[images/execs-struts.png]]
+See [`ModelReaderTest#testWithInputStream`](https://github.com/rohanpadhye/jqf/blob/master/examples/src/test/java/edu/berkeley/cs/jqf/examples/maven/ModelReaderTest.java)
 
-## Apache Tomcat URL parameter parsing
+[[images/execs-maven.png]]
 
-[[images/execs-tomcat.png]]
+## Mozilla Rhino - Compiling JavaScript to Java bytecode
+
+See [`CompilerTest#testWithGenerator`](https://github.com/rohanpadhye/jqf/blob/master/examples/src/test/java/edu/berkeley/cs/jqf/examples/rhino/CompilerTest.java)
+
+[[images/execs-rhino.png]]
