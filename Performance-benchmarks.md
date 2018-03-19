@@ -1,6 +1,6 @@
 # Executions per second
 
-These experiments were run on a single-core of an Intel(R) Core(TM) i7-5930K CPU @ 3.50GHz with 16GB RAM running Ubuntu 14.04. 
+Here are some performance benchmarks for running JQF with AFL 2.52b. The experiments were run on a single-core of an Intel(R) Core(TM) i7-5930K CPU @ 3.50GHz with 16GB RAM running Ubuntu 17.10.
 
 All of the runs described below were non-trivial, in that they were successful in [[finding bugs|Bug Trophy Case]].
 
@@ -22,4 +22,5 @@ See [`CompilerTest#testWithGenerator`](https://github.com/rohanpadhye/jqf/blob/m
 
 [[images/execs-rhino.png]]
 
+Plots generated using `afl-plot` script from [AFL](http://lcamtuf.coredump.cx/afl).
 
