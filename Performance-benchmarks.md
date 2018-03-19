@@ -10,7 +10,7 @@ See [`DateFormatterTest#fuzzSimple`](https://github.com/rohanpadhye/jqf/blob/mas
 
 [[images/execs-date.png]]
 
-## Apache Maven - Parsing `pom.xml` input to internal project model
+## Apache Maven - Parsing `pom.xml` input to internal model
 
 See [`ModelReaderTest#testWithInputStream`](https://github.com/rohanpadhye/jqf/blob/master/examples/src/test/java/edu/berkeley/cs/jqf/examples/maven/ModelReaderTest.java)
 
