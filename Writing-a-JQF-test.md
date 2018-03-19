@@ -21,7 +21,7 @@ javac -cp $(jqf/scripts/classpath.sh) MyTest.java
 ```
 ### Maven
 
-If you `mvn install` JQF from the JQF directory then you'll have the snapshot in your local repository which you can now import in your custom project as follows:
+JQF is in Maven central, so you can just depend on the `jqf-fuzz` artifact as follows:
 
 ```xml
 
@@ -29,11 +29,6 @@ If you `mvn install` JQF from the JQF directory then you'll have the snapshot in
         <dependency>
             <groupId>edu.berkeley.cs</groupId>
             <artifactId>jqf-fuzz</artifactId>
-            <version>1.0-alpha-2</version>
-        </dependency>
-        <dependency>
-            <groupId>edu.berkeley.cs</groupId>
-            <artifactId>jqf-instrument</artifactId>
             <version>1.0-alpha-2</version>
         </dependency>
     </dependencies>
