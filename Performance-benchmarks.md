@@ -1,6 +1,8 @@
 # Executions per second
 
-These experiments were run on a single-core of an Intel(R) Core(TM) i7-5930K CPU @ 3.50GHz with 16GB RAM running Ubuntu 14.04.
+These experiments were run on a single-core of an Intel(R) Core(TM) i7-5930K CPU @ 3.50GHz with 16GB RAM running Ubuntu 14.04. 
+
+All of the runs described below were non-trivial, in that they were successful in [[finding bugs|Bug Trophy Case]].
 
 ## JDK - Formatting Dates
 
@@ -19,3 +21,5 @@ See [`ModelReaderTest#testWithInputStream`](https://github.com/rohanpadhye/jqf/b
 See [`CompilerTest#testWithGenerator`](https://github.com/rohanpadhye/jqf/blob/master/examples/src/test/java/edu/berkeley/cs/jqf/examples/rhino/CompilerTest.java)
 
 [[images/execs-rhino.png]]
+
+
