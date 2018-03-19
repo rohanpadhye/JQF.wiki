@@ -2,7 +2,7 @@
 
 These experiments were run on a single-core of an Intel(R) Core(TM) i7-5930K CPU @ 3.50GHz with 16GB RAM running Ubuntu 14.04.
 
-## JDK - Formatting Dates using `java.text.SimpleDateFormat`
+## JDK - Formatting Dates
 
 See [`DateFormatterTest#fuzzSimple`](https://github.com/rohanpadhye/jqf/blob/master/examples/src/test/java/edu/berkeley/cs/jqf/examples/jdk/DateFormatterTest.java)
 
