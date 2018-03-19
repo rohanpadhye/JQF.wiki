@@ -29,17 +29,17 @@ If you `mvn install` JQF from the JQF directory then you'll have the snapshot in
         <dependency>
             <groupId>edu.berkeley.cs</groupId>
             <artifactId>jqf-fuzz</artifactId>
-            <version>1.0-SNAPSHOT</version>
+            <version>1.0-alpha-2</version>
         </dependency>
         <dependency>
             <groupId>edu.berkeley.cs</groupId>
             <artifactId>jqf-instrument</artifactId>
-            <version>1.0-SNAPSHOT</version>
+            <version>1.0-alpha-2</version>
         </dependency>
     </dependencies>
 ```
 
-We are still working on making a release to Maven central so that you won't have to install locally.
+Note: You may want to double-check what is the [latest released version](https://github.com/rohanpadhye/jqf/releases/latest), since this wiki page may go out of date. Use the version string after the prefix "jqf-" (e.g. if the release is "jqf-1.0-beta-1" then use "1.0-beta-1" as version).
 
 ## Sample tests
 
