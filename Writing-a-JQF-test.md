@@ -27,7 +27,7 @@ JQF is in Maven central, so you can just depend on the `jqf-fuzz` artifact as fo
 
     <dependencies>
         <dependency>
-            <groupId>edu.berkeley.cs</groupId>
+            <groupId>edu.berkeley.cs.jqf</groupId>
             <artifactId>jqf-fuzz</artifactId>
             <version>1.0-alpha-2</version>
         </dependency>
