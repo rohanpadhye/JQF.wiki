@@ -6,19 +6,19 @@ All of the runs described below were non-trivial, in that they were successful i
 
 ## JDK - Formatting Dates
 
-See [`DateFormatterTest#fuzzSimple`](https://github.com/rohanpadhye/jqf/blob/master/examples/src/test/java/edu/berkeley/cs/jqf/examples/jdk/DateFormatterTest.java)
+See [`DateFormatterTest#fuzzSimple`](https://github.com/rohanpadhye/jqf/blob/jqf-1.0-alpha-2/examples/src/test/java/edu/berkeley/cs/jqf/examples/jdk/DateFormatterTest.java#L53-L62)
 
 [[images/execs-date.png]]
 
 ## Apache Maven - Parsing `pom.xml` input to internal model
 
-See [`ModelReaderTest#testWithInputStream`](https://github.com/rohanpadhye/jqf/blob/master/examples/src/test/java/edu/berkeley/cs/jqf/examples/maven/ModelReaderTest.java)
+See [`ModelReaderTest#testWithInputStream`](https://github.com/rohanpadhye/jqf/blob/jqf-1.0-alpha-2/examples/src/test/java/edu/berkeley/cs/jqf/examples/maven/ModelReaderTest.java#L53-L61)
 
 [[images/execs-maven.png]]
 
 ## Mozilla Rhino - Compiling JavaScript to Java bytecode
 
-See [`CompilerTest#testWithGenerator`](https://github.com/rohanpadhye/jqf/blob/master/examples/src/test/java/edu/berkeley/cs/jqf/examples/rhino/CompilerTest.java)
+See [`CompilerTest#testWithGenerator`](https://github.com/rohanpadhye/jqf/blob/jqf-1.0-alpha-2/examples/src/test/java/edu/berkeley/cs/jqf/examples/rhino/CompilerTest.java#L106-L108)
 
 [[images/execs-rhino.png]]
 
