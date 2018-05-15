@@ -1,3 +1,5 @@
+The JQF maven plugin allows you to fuzz your JQF tests without having to clone the JQF repo and run shell scripts. Once you have [[written a JQF test|Writing a JQF test]] using the Maven dependency on `jqf-fuzz` for the API, you are ready to use the plugin.
+
 # Setup
 
 Add this in your `pom.xml` file:
