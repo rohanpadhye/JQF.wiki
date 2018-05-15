@@ -11,7 +11,7 @@ All JQF tests can be part of your standard unit test suite. By default, JQF uses
 
 You'll of course need to add JQF as a dependency to your test classes. You can either add that manually or using Maven.
 
-### Command-line
+### Option 1: Command-line
 
 Use the handy script `classpath.sh` that expands to the JQF classpath needed to compile your tests.
 
@@ -19,7 +19,7 @@ Use the handy script `classpath.sh` that expands to the JQF classpath needed to 
 # Assume you have a test class in `MyTest.java`
 javac -cp $(jqf/scripts/classpath.sh) MyTest.java
 ```
-### Maven
+### Option 2: Use Maven
 
 JQF is in Maven central, so you can just depend on the `jqf-fuzz` artifact as follows:
 
