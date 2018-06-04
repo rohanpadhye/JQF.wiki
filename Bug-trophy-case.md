@@ -1,4 +1,4 @@
-This is a (possibly incomplete) list of the bugs found using JQF. Feel free to add to this list if you find more bugs in open-source projects using JQF.
+This is a list of new bugs found in open-source software using JQF. Feel free to add to this list if you find anything new using JQF.
 
 ## OpenJDK
 
