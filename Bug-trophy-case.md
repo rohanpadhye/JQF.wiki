@@ -35,3 +35,7 @@ This is a list of new bugs found in open-source software using JQF. Feel free to
 
 - [MNG-6375](https://issues.apache.org/jira/browse/MNG-6375): NullPointerException when pom.xml has incomplete XML tag
 - [MNG-6374](https://issues.apache.org/jira/browse/MNG-6374): ModelBuilder hangs with malformed pom.xml
+
+## Apache BCEL
+
+- [BCEL-303](https://issues.apache.org/jira/browse/BCEL-303): AssertionViolatedException in Pass 3A Verification of invoke instructions
