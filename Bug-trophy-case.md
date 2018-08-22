@@ -39,3 +39,4 @@ This is a list of new bugs found in open-source software using JQF. Feel free to
 ## Apache BCEL
 
 - [BCEL-303](https://issues.apache.org/jira/browse/BCEL-303): AssertionViolatedException in Pass 3A Verification of invoke instructions
+- [BCEL-307](https://issues.apache.org/jira/browse/BCEL-307): ClassFormatException thrown in Pass 3A verification
