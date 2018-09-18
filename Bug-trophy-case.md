@@ -33,8 +33,8 @@ This is a list of new bugs found in open-source software using JQF. Feel free to
 
 ## Apache Maven
 
-- [MNG-6375](https://issues.apache.org/jira/browse/MNG-6375): NullPointerException when pom.xml has incomplete XML tag
-- [MNG-6374](https://issues.apache.org/jira/browse/MNG-6374): ModelBuilder hangs with malformed pom.xml
+- [MNG-6375](https://issues.apache.org/jira/browse/MNG-6375)/[plexus-utils#34](https://github.com/codehaus-plexus/plexus-utils/issues/34): NullPointerException when pom.xml has incomplete XML tag
+- [MNG-6374](https://issues.apache.org/jira/browse/MNG-6374)/[plexus-utils#35](https://github.com/codehaus-plexus/plexus-utils/issues/35): ModelBuilder hangs with malformed pom.xml
 
 ## Apache Ant
 - [Bug 62655](https://bz.apache.org/bugzilla/show_bug.cgi?id=62655): Augment task: IllegalStateException when "id" attribute is missing 
