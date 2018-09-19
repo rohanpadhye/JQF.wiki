@@ -45,7 +45,7 @@ mvn help:describe -Dplugin=jqf -Ddetail
 Once the fuzzing stops due to a timeout or a CTRL+C, you can reproduce a generated input (such as a failure). Run the command:
 
 ```
-mvn jqf:fuzz -Dclass=<fully-qualified-class-name> -Dmethod=<method-name> -Dinput=<file-name>`
+mvn jqf:repro -Dclass=<fully-qualified-class-name> -Dmethod=<method-name> -Dinput=<file-name>`
 ```
 
 For example,
