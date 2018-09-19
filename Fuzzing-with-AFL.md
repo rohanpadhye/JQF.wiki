@@ -100,7 +100,7 @@ If you cannot see any errors or the error does not seem to be your fault, please
 You can reproduce one or more inputs found by AFL using the program `jqf-repro`:
 
 ```
-jqf/bin/jqf-afl-repro -c tests MyTest fuzzThis fuzz-results/crashes/*
+jqf/bin/jqf-repro -c tests MyTest fuzzThis fuzz-results/crashes/*
 ```
 
 The repro script will re-execute the test method with the provided inputs, and print exception stacktraces, if any, on the standard error stream. 
