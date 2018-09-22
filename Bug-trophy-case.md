@@ -1,3 +1,5 @@
+![35 bugs found](https://img.shields.io/badge/bugs%20found-35-blue.svg)
+
 This is a list of new bugs found in open-source software using JQF. Feel free to add to this list if you find anything new using JQF.
 
 ## OpenJDK
