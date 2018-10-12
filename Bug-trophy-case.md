@@ -1,4 +1,4 @@
-![36 bugs found](https://img.shields.io/badge/bugs%20found-36-blue.svg) ![4 security issues](https://img.shields.io/badge/security%20issues-4-red.svg)
+![38 bugs found](https://img.shields.io/badge/bugs%20found-38-blue.svg) ![4 security issues](https://img.shields.io/badge/security%20issues-4-red.svg)
 
 This is a list of new bugs found in open-source software using JQF. Feel free to add to this list if you find anything new using JQF.
 
@@ -57,6 +57,8 @@ This is a list of new bugs found in open-source software using JQF. Feel free to
 
 - [CVE-2018-8036](https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2018-8036): Infinite Loop leading to OOM in PDFBox's AFMParser ([found by Tobias Ospelt](https://modzero.ch/modlog/archives/2018/09/20/java_bugs_with_and_without_fuzzing/index.html))
 - [PDFBOX-4333](https://issues.apache.org/jira/browse/PDFBOX-4333): ClassCastException when loading PDF (found by Robin Schimpf)
+- [PDFBOX-4338](https://issues.apache.org/jira/browse/PDFBOX-4338): ArrayIndexOutOfBoundsException in COSParser (found by Robin Schimpf)
+- [PDFBOX-4339](https://issues.apache.org/jira/browse/PDFBOX-4339): NullPointerException in COSParser (found by Robin Schimpf)
 
 ## Apache Tika
 
