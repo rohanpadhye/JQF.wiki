@@ -1,9 +1,10 @@
-![38 bugs found](https://img.shields.io/badge/bugs%20found-38-blue.svg) ![4 security issues](https://img.shields.io/badge/security%20issues-4-red.svg)
+![39 bugs found](https://img.shields.io/badge/bugs%20found-39-blue.svg) ![5 security issues](https://img.shields.io/badge/security%20issues-5-red.svg)
 
 This is a list of new bugs found in open-source software using JQF. Feel free to add to this list if you find anything new using JQF.
 
 ## OpenJDK
 
+- [**CVE-2018-3214**](https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2018-3214): Endless Loop in RiffReader (discovered by Tobias Ospelt)
 - [JDK-8190332](https://bugs.openjdk.java.net/browse/JDK-8190332): PngReader throws NegativeArraySizeException when width is too large
 - [JDK-8190511](https://bugs.openjdk.java.net/browse/JDK-8190511): PngReader throws OutOfMemoryError for very small malformed PNGs
 - [JDK-8190512](https://bugs.openjdk.java.net/browse/JDK-8190512): PngReader throws undocumented IllegalArgumentException: "Empty Region" instead of IOException for malformed images with negative dimensions
@@ -32,7 +33,7 @@ This is a list of new bugs found in open-source software using JQF. Feel free to
 
 - [COMPRESS-424](https://issues.apache.org/jira/browse/COMPRESS-424): BZip2CompressorInputStream throws ArrayIndexOutOfBoundsException(s) when decompressing malformed input
 - [LANG-1385](https://issues.apache.org/jira/browse/LANG-1385): StringIndexOutOfBoundsException in NumberUtils.createNumber
-- [CVE-2018-11771](https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2018-11771): Infinite Loop in Commons-Compress ZipArchiveInputStream ([found by Tobias Ospelt](https://modzero.ch/modlog/archives/2018/09/20/java_bugs_with_and_without_fuzzing/index.html))
+- [**CVE-2018-11771**](https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2018-11771): Infinite Loop in Commons-Compress ZipArchiveInputStream ([found by Tobias Ospelt](https://modzero.ch/modlog/archives/2018/09/20/java_bugs_with_and_without_fuzzing/index.html))
 
 ## Apache Maven
 
@@ -55,12 +56,12 @@ This is a list of new bugs found in open-source software using JQF. Feel free to
 
 ## Apache PDFBox
 
-- [CVE-2018-8036](https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2018-8036): Infinite Loop leading to OOM in PDFBox's AFMParser ([found by Tobias Ospelt](https://modzero.ch/modlog/archives/2018/09/20/java_bugs_with_and_without_fuzzing/index.html))
+- [**CVE-2018-8036**](https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2018-8036): Infinite Loop leading to OOM in PDFBox's AFMParser ([found by Tobias Ospelt](https://modzero.ch/modlog/archives/2018/09/20/java_bugs_with_and_without_fuzzing/index.html))
 - [PDFBOX-4333](https://issues.apache.org/jira/browse/PDFBOX-4333): ClassCastException when loading PDF (found by Robin Schimpf)
 - [PDFBOX-4338](https://issues.apache.org/jira/browse/PDFBOX-4338): ArrayIndexOutOfBoundsException in COSParser (found by Robin Schimpf)
 - [PDFBOX-4339](https://issues.apache.org/jira/browse/PDFBOX-4339): NullPointerException in COSParser (found by Robin Schimpf)
 
 ## Apache Tika
 
-- [CVE-2018-8017](https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2018-8017): Infinite Loop in IptcAnpaParser 
-- [CVE-2018-12418](https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2018-12418): Infinite Loop in junrar ([found by Tobias Ospelt](https://modzero.ch/modlog/archives/2018/09/20/java_bugs_with_and_without_fuzzing/index.html))
+- [**CVE-2018-8017**](https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2018-8017): Infinite Loop in IptcAnpaParser 
+- [**CVE-2018-12418**](https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2018-12418): Infinite Loop in junrar ([found by Tobias Ospelt](https://modzero.ch/modlog/archives/2018/09/20/java_bugs_with_and_without_fuzzing/index.html))
