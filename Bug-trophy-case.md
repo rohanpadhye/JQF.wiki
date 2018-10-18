@@ -4,7 +4,7 @@ This is a list of new bugs found in open-source software using JQF. Feel free to
 
 ## OpenJDK
 
-- [**CVE-2018-3214**](https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2018-3214): Endless Loop in RiffReader (discovered by Tobias Ospelt)
+- [**CVE-2018-3214**](https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2018-3214): Endless Loop in RiffReader ([discovered by Tobias Ospelt](https://www.oracle.com/technetwork/security-advisory/cpuoct2018-4428296.html))
 - [JDK-8190332](https://bugs.openjdk.java.net/browse/JDK-8190332): PngReader throws NegativeArraySizeException when width is too large
 - [JDK-8190511](https://bugs.openjdk.java.net/browse/JDK-8190511): PngReader throws OutOfMemoryError for very small malformed PNGs
 - [JDK-8190512](https://bugs.openjdk.java.net/browse/JDK-8190512): PngReader throws undocumented IllegalArgumentException: "Empty Region" instead of IOException for malformed images with negative dimensions
