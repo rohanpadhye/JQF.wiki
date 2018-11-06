@@ -52,8 +52,10 @@ Options:
   -i AFL_INPUT_DIR   Seed inputs for AFL (default is a few seeds of random data)
   -o AFL_OUTPUT_DIR  Where AFL should save fuzz results (default is './fuzz-results')
   -x AFL_DICT        Provide a dictionary to AFL (default is no dictionary)
+  -S SLAVE_ID        A unique identifier when running in parallel mode
   -T AFL_TITLE       Customize title banner (default is TEST_CLASS#TEST_METHOD)
   -m MEM_LIMIT       Set a memory limit in MB (default is 8192)
+  -t TIMEOUT         Set a single-run timeout in milliseconds (default is 10000)
   -v                 Enable verbose logging (in file 'jqf.log')
 ```
 
@@ -86,6 +88,17 @@ The wrapper first performs a pilot run without AFL to ensure that you have set-u
 ```
 
 And then the [AFL status screen](https://github.com/rohanpadhye/jqf/wiki/images/AFL-DateFormatter.png) as it fuzzes your program. Good luck! AFL will save the inputs that increase code coverage as well as crashes in the directory `fuzz-results` (unless you specify a different output directory using the `-o` option).
+
+## Parallel mode
+
+You can also run multiple instances of JQF-AFL in parallel to utilize multiple CPU cores and speed up fuzzing. Run each sequential instance with the option `-S <id>`, where `<id>` is some unique identifier for that instance. For example, the following spaws two parallel instances:
+
+```
+jqf/bin/jqf-afl-fuzz -c tests -S id1 MyTest fuzzthis
+jqf/bin/jqf-afl-fuzz -c tests -S id2 MyTest fuzzthis
+```
+
+You might have to run the above commands in separate terminals/screens. The output for instance `id1` will be in directory `fuzz_results/id1` and so on. Remember that you can change the root output directory with the `-o` option.
 
 ## Troubleshooting
 
