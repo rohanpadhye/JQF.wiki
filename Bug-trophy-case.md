@@ -1,4 +1,4 @@
-![40 bugs found](https://img.shields.io/badge/bugs%20found-40-blue.svg) ![5 security issues](https://img.shields.io/badge/security%20issues-5-red.svg)
+![40 bugs found](https://img.shields.io/badge/bugs%20found-41-blue.svg) ![5 security issues](https://img.shields.io/badge/security%20issues-5-red.svg)
 
 This is a list of new bugs found in open-source software using JQF. Feel free to add to this list if you find anything new using JQF.
 
@@ -41,6 +41,7 @@ This is a list of new bugs found in open-source software using JQF. Feel free to
 
 - [MNG-6375](https://issues.apache.org/jira/browse/MNG-6375)/[plexus-utils#34](https://github.com/codehaus-plexus/plexus-utils/issues/34): NullPointerException when pom.xml has incomplete XML tag
 - [MNG-6374](https://issues.apache.org/jira/browse/MNG-6374)/[plexus-utils#35](https://github.com/codehaus-plexus/plexus-utils/issues/35): ModelBuilder hangs with malformed pom.xml
+- [MNG-6577](https://issues.apache.org/jira/browse/MNG-6577)/[plexus-utils#57](https://github.com/codehaus-plexus/plexus-utils/issues/57): Uncaught IllegalArgumentException when parsing unicode entity ref
 
 ## Apache Ant
 - [Bug 62655](https://bz.apache.org/bugzilla/show_bug.cgi?id=62655): Augment task: IllegalStateException when "id" attribute is missing 
