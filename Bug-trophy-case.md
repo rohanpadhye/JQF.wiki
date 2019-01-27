@@ -1,4 +1,4 @@
-![40 bugs found](https://img.shields.io/badge/bugs%20found-41-blue.svg) ![5 security issues](https://img.shields.io/badge/security%20issues-5-red.svg)
+![42 bugs found](https://img.shields.io/badge/bugs%20found-42-blue.svg) ![5 security issues](https://img.shields.io/badge/security%20issues-5-red.svg)
 
 This is a list of new bugs found in open-source software using JQF. Feel free to add to this list if you find anything new using JQF.
 
@@ -22,6 +22,9 @@ This is a list of new bugs found in open-source software using JQF. Feel free to
 - [google/closure-compiler#2842](https://github.com/google/closure-compiler/issues/2842): IllegalStateException in VarCheck: Unexpected variable
 - [google/closure-compiler#2843](https://github.com/google/closure-compiler/issues/2843): NullPointerException when using Arrow Functions in dead code 
 - [google/closure-compiler#3173](https://github.com/google/closure-compiler/issues/3173): Algorithmic complexity / performance issue on fuzzed input
+- [google/closure-compiler#3220](https://github.com/google/closure-compiler/issues/3220): ExpressionDecomposer throws IllegalStateException: Object method calls can not be decomposed
+
+
 
 
 ## Mozilla Rhino
