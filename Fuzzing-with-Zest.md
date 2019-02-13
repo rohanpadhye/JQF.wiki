@@ -196,7 +196,7 @@ This screen indicates the method that is being fuzzed, the directory where the r
 
 The status screen also shows how many branches have been exercised in our application by all inputs ("Total coverage") and by valid inputs ("Valid coverage") -- this includes the implicit branches introduced by `assume`/`assert`. Since our test was tiny, this number is quite small. If you are fuzzing a complex application like a compiler or web server, this number is usually in the tens of thousands. Step 6 below shows a test with several more branches.
 
-Interestingly, there is "Unique failure". A failure is an input that triggers an undocumented run-time exception or assertion violation while executing the test. Failing inputs are saved in `fuzz-results/failures`. 
+Interestingly, there is a "Unique failure". A failure is an input that triggers an undocumented run-time exception or assertion violation while executing the test. Failing inputs are saved in `fuzz-results/failures`. 
 Apart from failures, Zest saves a corpus of successful inputs in the directory `fuzz-results/corpus`. These inputs cover different control-flow paths in the test program. The size of this corpus is given by "Queue size" in the status screen, since these inputs are stored in a cyclic queue for continuous mutational fuzzing.
 
 
