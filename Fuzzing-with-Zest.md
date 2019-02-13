@@ -237,7 +237,7 @@ Re-compiling `CalendarTest.java` and re-running Zest will lead to 0 unique failu
 
 Now let's add one more test to our test driver class -- `CalendarTest`: a method `testSort(List<GregorianCalendar> cals)`. This method takes as input a *list* of calendar objects, sorts them using a custom comparator function, and then ensures that the list is sorted:
 
-```
+```java
 public void testSort(List<GregorianCalendar> cals) {
    Collections.sort(cals, /* custom comparator */);
    /* assert that the list is sorted */
