@@ -78,7 +78,7 @@ public class CalendarGenerator extends Generator<GregorianCalendar> {
         GregorianCalendar cal = new GregorianCalendar();
         cal.setLenient(true); // This allows invalid dates to silently wrap (e.g. Apr 31 ==> May 1).
 
-        // Randomly pibkc a day, month, and year
+        // Randomly pick a day, month, and year
         cal.set(DAY_OF_MONTH, random.nextInt(31) + 1); // a number between 1 and 31 inclusive
         cal.set(MONTH, random.nextInt(12) + 1); // a number between 1 and 12 inclusive
         cal.set(YEAR, random.nextInt(cal.getMinimum(YEAR), cal.getMaximum(YEAR)));
@@ -101,7 +101,7 @@ public class CalendarGenerator extends Generator<GregorianCalendar> {
         // Assign it to the calendar
         cal.setTimeZone(tz);
 
-		// Return the randomly generated calendar object
+	// Return the randomly generated calendar object
         return cal;
     }
 }
