@@ -121,6 +121,7 @@ import static org.junit.Assume.*;
 
 import org.junit.runner.RunWith;
 import com.pholser.junit.quickcheck.*;
+import com.pholser.junit.quickcheck.generator.*;
 import edu.berkeley.cs.jqf.fuzz.*;
 
 @RunWith(JQF.class)
@@ -234,4 +235,82 @@ Re-compiling `CalendarTest.java` and re-running Zest will lead to 0 unique failu
 
 ## Step 6: Add a more complex test method
 
-*TODO*
+Now let's add one more test to our test driver class -- `CalendarTest`: a method `testSort(List<GregorianCalendar> cals)`. This method takes as input a *list* of calendar objects, sorts them using a custom comparator function, and then ensures that the list is sorted:
+
+```
+public void testSort(List<GregorianCalendar> cals) {
+   Collections.sort(cals, /* custom comparator */);
+   /* assert that the list is sorted */
+}
+```
+    
+
+Since `junit-quickcheck` ships with a default generator lists, we do not need to annotate the `List` type with a `@From` annotation. However, we must annotate the parameter of the generic list type with the `@From` annotation in order to signal that we want to use the `CalendarGenerator` to generate `GregorianCalendar` objects, like so: `List<@From(CalendarGenerator.class) GregorianCalendar>`. If we do not do this, the default `ListGenerator` will complain about not knowing how to generate elements of its list.
+
+We can also configure the list generator to generate lists that are no longer than 100 elements by using the `@Size(max=100)` annotation on the `List`. @Size also takes a `min`, which is 0 by default. For more information on how to configure the default generators or how to add custom configuration annotations for your own generators, check out the [`junit-quickcheck` tutorial on configuring generators](https://pholser.github.io/junit-quickcheck/site/0.7/usage/configuring.html). Here is what the updated `CalendarTest.java` looks like with this new test method.
+
+```java
+import java.util.*;
+import static java.util.GregorianCalendar.*;
+import static org.junit.Assert.*;
+import static org.junit.Assume.*;
+
+import org.junit.runner.RunWith;
+import com.pholser.junit.quickcheck.*;
+import com.pholser.junit.quickcheck.generator.*;
+import edu.berkeley.cs.jqf.fuzz.*;
+
+@RunWith(JQF.class)
+public class CalendarTest {
+
+    @Fuzz
+    public void testLeapYear(@From(CalendarGenerator.class) GregorianCalendar cal) {
+        // Assume that the date is Feb 29
+        assumeTrue(cal.get(MONTH) == FEBRUARY);
+        assumeTrue(cal.get(DAY_OF_MONTH) == 29);
+
+        // Under this assumption, validate leap year rules
+        int year = cal.get(YEAR);
+        assertEquals(year + " should be multiple of 4", 0, year % 4);
+        assertNotEquals(year + " should not be multiple of 100", 0, year % 100);
+    }
+
+    @Fuzz
+    public void testSort(@Size(max=100) List<@From(CalendarGenerator.class) GregorianCalendar> cals) {
+        // Sort list of calendar objects
+        Collections.sort(cals, (c1, c2) -> {
+            int cmp;
+            cmp = Integer.compare(c1.get(YEAR), c2.get(YEAR));
+            if (cmp == 0) {
+                cmp = Integer.compare(c1.get(MONTH), c2.get(MONTH));
+                if (cmp == 0) {
+                    cmp = Integer.compare(c1.get(DAY_OF_MONTH), c2.get(DAY_OF_MONTH));
+                    if (cmp == 0) {
+                        cmp = Integer.compare(c1.get(HOUR), c2.get(HOUR));
+                        if (cmp == 0) {
+                            cmp = Integer.compare(c1.get(MINUTE), c2.get(MINUTE));
+                            if (cmp == 0) {
+                                cmp = Integer.compare(c1.get(SECOND), c2.get(SECOND));
+                                if (cmp == 0) {
+                                    cmp = Integer.compare(c1.get(MILLISECOND), c2.get(MILLISECOND));
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            return cmp;
+        });
+
+        // If they have an ordering, then the sort should succeed
+        for (int i = 1; i < cals.size(); i++) {
+            Calendar c1 = cals.get(i-1);
+            Calendar c2 = cals.get(i);
+            assumeFalse(c1.equals(c2)); // Assume that we have distinct dates
+            assertTrue(c1 + " < " + c2, c1.before(c2));  // Then c1 < c2
+        }
+    }
+}
+```
+
+*TODO*: Show how to fuzz `testSort` and reveal the bug in the comparator due to absence of time zone checks.
