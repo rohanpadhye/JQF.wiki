@@ -2,7 +2,7 @@ This tutorial walks through the process of writing a standalone test driver usin
 
 ## Requirements
 
-For this tutorial, you will need: Java 8+, Apache Maven (to build JQF), Bash (to launch fuzzing scripts). This tutorial has been tested on MacaOS and Ubuntu Linux. It may also work on Windows under Cygwin or Git bash.
+For this tutorial, you will need: Java 8+, Apache Maven (to build JQF), Bash (to launch fuzzing scripts). This tutorial has been tested on MacOS and Ubuntu Linux. It may also work on Windows under Cygwin or Git bash.
 
 ## Step 1: Build JQF
 
@@ -17,7 +17,7 @@ From here on, the tutorial will refer to the directory in which JQF has been clo
 
 ## Step 2: Write a test driver
 
-In this tutorial, we are going to test two properties about [`GregorianCalendar`](https://docs.oracle.com/javase/10/docs/api/java/util/GregorianCalendar.html) objects, which represent dates in the widely used Gregorian calendar system.
+In this tutorial, we are going to test two properties about [`GregorianCalendar`](https://docs.oracle.com/javase/10/docs/api/java/util/GregorianCalendar.html) library, which represents dates in the widely used Gregorian calendar system.
 
 First, let's say that we want to check that Gregorian calendar objects obey leap year rules. 
 
