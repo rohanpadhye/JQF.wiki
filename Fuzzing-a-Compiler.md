@@ -1,14 +1,16 @@
+# Zest - Advanced Usage
+
 This tutorial walks through the process of fuzzing a non-trivial application: the [Google Closure Compiler](https://developers.google.com/closure/compiler/). The closure compiler optimizes JavaScript source code; therefore, we will write a generator for strings that produces syntactically valid inputs.
 
 Unlike the [[Fuzzing with Zest]] tutorial, we will use the [[JQF Maven Plugin]] to invoke the fuzzing engine via Apache Maven. We will also use Maven to resolve dependencies.
 
-# Requirements and Background
+## Requirements and Background
 
 This tutorial assumes you know how to write a simple `Generator<T>` for any `T`, how to write a JQF test driver with `@Fuzz` annotations, and how to interpret the status screen when running the Zest algorithm. If not, check out the tutorial on [[Fuzzing with Zest]].
 
 You will need Java 8+ and Apache Maven 3.5+. 
 
-# Step 1: Create `pom.xml`
+## Step 1: Create `pom.xml`
 
 Save the following file as **pom.xml**:
 
@@ -70,7 +72,7 @@ Save the following file as **pom.xml**:
 </project>
 ```
 
-# Step 2: Write a test driver
+## Step 2: Write a test driver
 
 Create the following file as **src/test/java/examples/CompilerTest.java**:
 
@@ -159,7 +161,7 @@ Valid coverage:       4,247 (6.48% of map)
 
 You'll probably notice some modest code coverage (we saw ~4,600 branches in 5 minutes), and likely no failures. This is because by default, the string inputs to the `testWithString` method are generated at random, without any knowledge of the syntax of JavaScript. Most of these inputs lead to execution paths corresponding to syntax errors. Although Zest tries its best to [bias input generation towards semantic validity](https://arxiv.org/abs/1812.00078), most of these inputs will be trivially valid (e.g. `1+1` or `x`).
 
-# Step 4: Write a custom JavaScript generator
+## Step 4: Write a custom JavaScript generator
 
 Let's create a new class which extends `Generator<String>` but only produces syntactically valid JavaScript programs when its `generate()` method is called. This is a non-trivial generator that mimics the grammar of JavaScript, and recursively generates a program. We will save this file in **src/test/java/examples/JavaScriptCodeGenerator.java**. The generator code is self-documenting:
 
@@ -492,7 +494,7 @@ import com.pholser.junit.quickcheck.From;
 ...
 ```
 
-# Step 5: Fuzz again using generator -- More coverage + New bugs!
+## Step 5: Fuzz again using generator -- More coverage + New bugs!
 
 Launch the fuzzing engine again but this time specify the method `testWithGenerator`:
 
@@ -554,6 +556,6 @@ Sometimes the exception messages are sufficient to find the bug. If not, you can
 Once you have specified the input to repro, you can simply run this test as a normal JUnit test in your IDE (e.g. press the run/debug button in IntelliJ).
 
 
-# License
+## License
 
 The source code provided in this tutorial can be re-used with the [same license as JQF](https://github.com/rohanpadhye/jqf/blob/master/LICENSE).
