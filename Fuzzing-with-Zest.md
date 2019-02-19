@@ -341,7 +341,7 @@ Again, we have one unique failure! We can repro the failing test case to observe
 /path/to/jqf/bin/jqf-repro -c .:$(../scripts/classpath.sh) CalendarTest testLeapYear fuzz-results/failures/id_000000 
 ```
 
-The bug likes in the fact that the `CalendarLogic::compare` method ignores time zones. If dates from two time zones that are `H` hours apart differ by less than `H` hours, then our custom `compare()` method may disagree with the `Calendar.before()` method. The Zest algorithm can effortlessly find such a bug using coverage-guided validity fuzzing.
+The bug lies in the fact that the `CalendarLogic::compare` method ignores time zones. If dates from two time zones that are `H` hours apart differ by less than `H` hours, then our custom `compare()` method may disagree with the `Calendar.before()` method. The Zest algorithm can effortlessly find such a bug using coverage-guided validity fuzzing.
 
 # Next Steps
 
