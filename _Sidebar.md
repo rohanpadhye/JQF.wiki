@@ -5,8 +5,8 @@
 - [[JQF Maven Plugin]]
 
 # Tutorials on Zest
-- [[Fuzzing a Toy Program over Cmd-Line|Fuzzing with Zest]]
-- [[Fuzzing a Compiler using Maven|Fuzzing a Compiler]]
+- [[Fuzzing a Toy Program over Command Line|Fuzzing with Zest]]
+- [[Fuzzing a Compiler using the Maven Plugin|Fuzzing a Compiler]]
 
 # Internals
 - [[The Guidance interface]]
