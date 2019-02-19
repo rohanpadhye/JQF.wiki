@@ -1,12 +1,11 @@
-# Overview
-- [[Introduction to JQF|Home]]
-- [[Writing a JQF test]]
-- [[Fuzzing with AFL]]
+# Usage
+- [[Writing a JQF test driver|Writing a JQF test]]
 - [[JQF Maven Plugin]]
 
-# Tutorials on Zest
-- [[Zest 101 - Simple Generator + Toy Program|Fuzzing with Zest]]
-- [[Fuzzing a Compiler using the Maven Plugin|Fuzzing a Compiler]]
+# Tutorials
+- [[Fuzzing with Zest 101|Fuzzing with Zest]]
+- [[Fuzzing a Compiler with Zest|Fuzzing a Compiler]]
+- [[Fuzzing with AFL]]
 
 # Internals
 - [[The Guidance interface]]
