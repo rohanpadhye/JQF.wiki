@@ -52,3 +52,19 @@ For example,
 ```
 mvn jqf:repro -Dclass=edu.berkeley.cs.jqf.examples.closure.CompilerTest -Dmethod=testWithGenerator -Dinput=target/fuzz-results/edu.berkeley.cs.jqf.examples.closure.CompilerTest/testWithGenerator/corpus/id_000028
 ```
+
+# Other Configurations
+
+To list all the configuration options supported by the JQF Maven Plugin, run:
+
+```
+mvn help:describe -Dplugin=jqf -Ddetail
+```
+
+The most commonly used ones will include:
+
+* `-Dexcludes=<list>`: Comma-separated list of FQN prefixes to exclude from coverage
+      instrumentation.
+* `-Dincludes=<list>`: Comma-separated list of FQN prefixes to forcibly include, even if they
+      match an exclude.
+* `-DlogCoverage=<file>`: Output file to dump coverage info.
