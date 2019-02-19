@@ -557,7 +557,7 @@ while ((l_0)){ while ((l_0)){ if ((l_0)) { break;;var l_0;continue }{ break;var 
 	...
 ```
 
-We [reported this bug](https://github.com/google/closure-compiler/issues/2842) to the project maintainers when we first encountered it.
+We [reported this bug and several others](https://github.com/rohanpadhye/jqf/wiki/Bug-trophy-case#google-closure-compiler) to the project maintainers.
 
 Sometimes the exception messages are sufficient to find the bug. If not, you can always modify your test driver -- in this case `testWithGenerator()` -- to print out the generated program before invoking the compiler. Lastly, if you'd like to perform step-through debugging in your IDE, you can temporarily modify the `@Fuzz` annotation on your test driver to provide a file name to repro:
 
