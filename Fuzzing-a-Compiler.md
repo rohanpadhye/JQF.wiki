@@ -85,6 +85,7 @@ import com.google.javascript.jscomp.Compiler;
 import com.google.javascript.jscomp.CompilerOptions;
 import com.google.javascript.jscomp.Result;
 import com.google.javascript.jscomp.SourceFile;
+import com.pholser.junit.quickcheck.From;
 import edu.berkeley.cs.jqf.fuzz.Fuzz;
 import edu.berkeley.cs.jqf.fuzz.JQF;
 import org.junit.Before;
@@ -96,15 +97,16 @@ import static org.junit.Assume.*;
 public class CompilerTest {
 
     static {
-        // Disable all logging by Closure passes, to speed fuzzing
+        // Disable all logging by Closure passes, to speed up fuzzing
         java.util.logging.LogManager.getLogManager().reset();
     }
 
+    // Compiler, options, and predefined JS environment
     private Compiler compiler = new Compiler(new PrintStream(new ByteArrayOutputStream(), false));
     private CompilerOptions options = new CompilerOptions();
     private SourceFile externs = SourceFile.fromCode("externs", "");
 
-    @Before
+    @Before // Runs before tests are executed
     public void initCompiler() {
         // Don't use threads
         compiler.disableThreads();
@@ -114,25 +116,32 @@ public class CompilerTest {
         CompilationLevel.SIMPLE_OPTIMIZATIONS.setOptionsForCompilationLevel(options);
     }
 
+    /** Compiles an input and returns its result */
     private Result compile(SourceFile input) {
         Result result = compiler.compile(externs, input, options);
         assumeTrue(result.success); // Semantic validity check
         return result;
     }
 
+    /** Entry point for fuzzing with default (arbitrary) string generator */
     @Fuzz
     public void testWithString(String code) {
         SourceFile input = SourceFile.fromCode("input", code);
-        compile(input);
+        compile(input); // No assertions; we are looking for unexpected exceptions
     }
 }
 ```
 
-The method annotated with @Fuzz will be the entry point to the fuzzing engine. The rest of the methods are primarily set-up code to initialize the Google closure compiler and set some of its configuration options.
+The method annotated with `@Fuzz` will be the entry point to the fuzzing engine. We have not specified any explicit generator for the input parameter to `testWithString()`. Junit-quickcheck's default string generator produces arbitrary strings. The rest of the methods are primarily set-up code to initialize the Google closure compiler and set some of its configuration options. 
 
-# Step 3: Fuzz without generator -- moderate code coverage
+Compile the test driver:
+```
+mvn test-compile
+```
 
-We now fuzz for 5 minutues using the [[JQF Maven Plugin]], as follows:
+# Step 3: Fuzz using default generator -- moderate code coverage
+
+We now fuzz for 5 minutes using the [[JQF Maven Plugin]], as follows:
 
 ```
 mvn jqf:fuzz -Dclass=examples.CompilerTest -Dmethod=testWithString -Dtime=5min
@@ -157,7 +166,7 @@ Total coverage:       4,615 (7.04% of map)
 Valid coverage:       4,247 (6.48% of map)
 ```
 
-You'll probably notice some modest code coverage (we saw ~4,600 branches in 5 minutes), and likely no failures. This is because by default, the string inputs to the `testWithString` method are generated at random, without any knowledge of the syntax of JavaScript. Most of these inputs lead to execution paths corresponding to syntax errors. Although Zest tries its best to [bias input generation towards semantic validity](https://arxiv.org/abs/1812.00078), most of these inputs will be trivially valid (e.g. `1+1` or `x`).
+You'll probably notice some modest code coverage (we saw ~4,600 branches in 5 minutes), and likely no failures. By default, the string inputs generated for the `testWithString` method do not have any knowledge of the syntax of JavaScript. Although Zest tries its best to [bias input generation towards validity](https://arxiv.org/abs/1812.00078), most of these inputs will be trivially valid (e.g. `1+1` or `x`). Such inputs cover a small fraction of the code and do not uncover any interesting bugs.
 
 ## Step 4: Write a custom JavaScript generator
 
@@ -492,7 +501,13 @@ import com.pholser.junit.quickcheck.From;
 ...
 ```
 
-## Step 5: Fuzz again using generator -- More coverage + New bugs!
+Compile the generator and updates test driver:
+
+```
+mvn test-compile
+```
+
+## Step 5: Fuzz again, using JS generator -- More coverage + New bugs!
 
 Launch the fuzzing engine again but this time specify the method `testWithGenerator`:
 
@@ -527,6 +542,9 @@ mvn jqf:repro -Dclass=examples.CompilerTest -Dmethod=testWithGenerator -Dinput=t
 
 You might see an error message like this:
 ```
+Error(23): java.lang.RuntimeException: INTERNAL COMPILER ERROR.
+Please report this problem.
+
 Unexpected variable l_0
   Node(NAME l_0): stdin:1:8
 while ((l_0)){ while ((l_0)){ if ((l_0)) { break;;var l_0;continue }{ break;var l_0 } } }
@@ -539,11 +557,11 @@ while ((l_0)){ while ((l_0)){ if ((l_0)) { break;;var l_0;continue }{ break;var 
 	...
 ```
 
-We [reported this bug](https://github.com/google/closure-compiler/issues/2842) to the project maintainers.
+We [reported this bug](https://github.com/google/closure-compiler/issues/2842) to the project maintainers when we first encountered it.
 
 Sometimes the exception messages are sufficient to find the bug. If not, you can always modify your test driver -- in this case `testWithGenerator()` -- to print out the generated program before invoking the compiler. Lastly, if you'd like to perform step-through debugging in your IDE, you can temporarily modify the `@Fuzz` annotation on your test driver to provide a file name to repro:
 
-```    
+```java    
     @Fuzz(repro='target/fuzz-results/examples.CompilerTest/testWithGenerator/failures/id_000000')
     public void testWithGenerator(@From(JavaScriptCodeGenerator.class) String code) {
         SourceFile input = SourceFile.fromCode("input", code);
@@ -551,7 +569,7 @@ Sometimes the exception messages are sufficient to find the bug. If not, you can
     }
 ```
 
-Once you have specified the input to repro, you can simply run this test as a normal JUnit test in your IDE (e.g. press the run/debug button in IntelliJ).
+Once you have specified the input to repro, you can simply run this method as a normal JUnit test in your IDE (e.g. press the run/debug button in IntelliJ).
 
 
 ## License
