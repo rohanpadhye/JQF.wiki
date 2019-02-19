@@ -507,7 +507,7 @@ Compile the generator and updates test driver:
 mvn test-compile
 ```
 
-## Step 5: Fuzz again, using JS generator -- More coverage + New bugs!
+## Step 5: Fuzz using JS generator -- More coverage + New bugs!
 
 Launch the fuzzing engine again but this time specify the method `testWithGenerator`:
 
