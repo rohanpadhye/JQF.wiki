@@ -2,13 +2,13 @@
 
 This tutorial walks through the process of fuzzing a non-trivial application: the [Google Closure Compiler](https://developers.google.com/closure/compiler/). The closure compiler optimizes JavaScript source code; therefore, we will write a generator for strings that produces syntactically valid inputs.
 
-Unlike the [[Fuzzing with Zest]] tutorial, we will use the [[JQF Maven Plugin]] to invoke the fuzzing engine via Apache Maven. We will also use Maven to resolve dependencies.
+In this tutorial, we will use the [[JQF Maven Plugin]] to invoke the *Zest* fuzzing engine via Apache Maven. We will also use Maven to resolve dependencies on JQF and Google Closure. This means no installation and no messing with scripts/classpaths! If you prefer not to use Maven, however, check out the [[Zest 101 tutorial|Fuzzing with Zest]] for examples of command-line usage.
 
 ## Requirements and Background
 
-This tutorial assumes you know how to write a simple `Generator<T>` for any `T`, how to write a JQF test driver with `@Fuzz` annotations, and how to interpret the status screen when running the Zest algorithm. If not, check out the tutorial on [[Fuzzing with Zest]].
-
 You will need Java 8+ and Apache Maven 3.5+. 
+
+Although not strictly required, this tutorial assumes some familiarity with writing a `Generator<T>` and the information displayed on the status screen when running the *Zest* fuzzing engine. If you feel lost at any point, check out the [[Zest 101 tutorial|Fuzzing with Zest]].
 
 ## Step 1: Create `pom.xml`
 
@@ -50,7 +50,7 @@ Save the following file as **pom.xml**:
         <dependency>
             <groupId>com.pholser</groupId>
             <artifactId>junit-quickcheck-generators</artifactId>
-            <version>0.7</version>
+            <version>0.8</version>
             <scope>test</scope>
         </dependency>
 
