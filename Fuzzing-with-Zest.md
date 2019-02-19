@@ -245,7 +245,7 @@ To run the [Zest](https://arxiv.org/abs/1812.00078) algorithm, launch the script
 /path/to/jqf/bin/jqf-ei -c .:$(../scripts/classpath.sh) CalendarTest testLeapYear
 ```
 
-Again, these scripts are not needed if you are using [[Maven|JQF Maven Plugin]]. 
+These scripts are not needed if you are using [[Maven|JQF Maven Plugin]]. 
 
 ### Zest status screen
 Upon launching the above command, you should see a status screen that looks like this:
@@ -339,7 +339,7 @@ In this test, the percentage of valid inputs is very high (98%)! That is because
 Again, we have one unique failure! We can repro the failing test case to observe the assertion violation:
 
 ```
-/path/to/jqf/bin/jqf-repro -c .:$(../scripts/classpath.sh) CalendarTest testLeapYear fuzz-results/failures/id_000000 
+/path/to/jqf/bin/jqf-repro -c .:$(../scripts/classpath.sh) CalendarTest testCompare fuzz-results/failures/id_000000 
 ```
 
 The bug lies in the fact that the `CalendarLogic::compare` method ignores time zones. If dates from two time zones that are `H` hours apart differ by less than `H` hours, then our custom `compare()` method may disagree with the `Calendar.before()` method. The Zest algorithm can effortlessly find such a bug using coverage-guided validity fuzzing.
