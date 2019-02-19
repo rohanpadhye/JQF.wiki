@@ -105,7 +105,7 @@ public class CalendarTest {
 }
 ```
 
-The method `testLeapYear()` checks the following property: assuming that an input `GregorianCalendar` represents the date February 29, then it must belong to a year that is divisible by 4, but not divisible by 100. Astute readers among you would notice that the logic in class `CalendarLogic`. We expect an `AssertionError` to be thrown when provided with a valid counter-example. However, we need something that can generate random instances of `GregorianCalendar`.
+The method `testLeapYear()` checks the following property: assuming that an input `GregorianCalendar` represents the date February 29, then it must belong to a year that is divisible by 4, but not divisible by 100. Astute readers among you would notice that this logic is wrong. We expect an `AssertionError` to be thrown when provided with a valid counter-example. However, we need something that can generate random instances of `GregorianCalendar`.
 
 Similarly, the test method `testCompare()` sorts an input list of calendar objects using the comparator defined in `CalendarLogic`. It then asserts that every consecutive pair of items in the sorted list is indeed ordered by the `before()` relation. Again, there is a bug lurking in the `CalendarLogic.compare` method, which is only revealed by corner case inputs.
 
