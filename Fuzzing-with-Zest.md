@@ -1,5 +1,7 @@
 This tutorial walks through the process of writing a standalone test driver using [JQF](https://github.com/rohanpadhye/jqf), a structured input generator using [junit-quickcheck](https://pholser.github.io/junit-quickcheck), and fuzzing with the [Zest](https://arxiv.org/abs/1812.00078) algorithm using command-line scripts. If your test program is built using Maven, then it is much easier to use the [[JQF Maven Plugin]], which does not require you to install JQF locally or to run bash scripts.
 
+This is a basic tutorial that demonstrates how to fuzz a toy program with *tens* of lines of code. After going through this document, you can check out the advanced tutorial on [[Fuzzing a Compiler]] that has *hundreds of thousands* of lines of code with a non-trivial generator.
+
 ## Requirements
 
 For this tutorial, you will need: Java 8+, Apache Maven (to build JQF), Bash (to launch fuzzing scripts). This tutorial has been tested on MacOS and Ubuntu Linux. It may also work on Windows under Cygwin or Git bash.
@@ -338,3 +340,7 @@ Again, we have one unique failure! We can repro the failing test case to observe
 ```
 
 The bug likes in the fact that the `CalendarLogic::compare` method ignores time zones. If dates from two time zones that are `H` hours apart differ by less than `H` hours, then our custom `compare()` method may disagree with the `Calendar.before()` method. The Zest algorithm can effortlessly find such a bug using coverage-guided validity fuzzing.
+
+# Next Steps
+
+Check out the advanced tutorial on [[Fuzzing a Compiler]].
