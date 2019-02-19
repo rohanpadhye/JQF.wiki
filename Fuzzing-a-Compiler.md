@@ -37,9 +37,7 @@ Save the following file as **pom.xml**:
             <scope>test</scope>
         </dependency>
 
-        <!-- 
-            JQF: test dependency for @Fuzz annotation
-        -->
+        <!-- JQF: test dependency for @Fuzz annotation -->
         <dependency>
             <groupId>edu.berkeley.cs.jqf</groupId>
             <artifactId>jqf-fuzz</artifactId>
