@@ -139,7 +139,7 @@ Compile the test driver:
 mvn test-compile
 ```
 
-# Step 3: Fuzz using default generator -- moderate code coverage
+## Step 3: Fuzz using default generator -- moderate code coverage
 
 We now fuzz for 5 minutes using the [[JQF Maven Plugin]], as follows:
 
