@@ -1,6 +1,6 @@
 This tutorial walks through the process of fuzzing a non-trivial application: the [Google Closure Compiler](https://developers.google.com/closure/compiler/). The closure compiler optimizes JavaScript source code; therefore, we will write a generator for strings that produces syntactically valid inputs.
 
-Unlike the [[Fuzzing with Zest]] tutorial, we will use the [[JQF Maven Plugin]] to invoke the fuzzing engine via Apache Maven. We will also use Maven to resolve build and test dependencies.
+Unlike the [[Fuzzing with Zest]] tutorial, we will use the [[JQF Maven Plugin]] to invoke the fuzzing engine via Apache Maven. We will also use Maven to resolve dependencies.
 
 # Requirements and Background
 
