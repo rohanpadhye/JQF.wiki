@@ -2,7 +2,7 @@
 
 This tutorial walks through the process of writing a standalone test driver using [JQF](https://github.com/rohanpadhye/jqf), a structured input generator using [junit-quickcheck](https://pholser.github.io/junit-quickcheck), and fuzzing with the [Zest](https://arxiv.org/abs/1812.00078) algorithm using command-line scripts. If your test program is built using Maven, then it is much easier to use the [[JQF Maven Plugin]], which does not require you to install JQF locally or to run bash scripts.
 
-This is a basic tutorial that demonstrates how to fuzz a toy program with *tens* of lines of code. After going through this document, you can check out the advanced tutorial on [[Fuzzing a Compiler]] that has *hundreds of thousands* of lines of code with a non-trivial generator.
+This is a basic tutorial that demonstrates how to fuzz a toy program with *tens* of lines of code. After going through this document, you can check out the advanced tutorial on [[Fuzzing a Compiler]] with *hundreds of thousands* of lines of code using a non-trivial generator.
 
 ## Requirements
 
