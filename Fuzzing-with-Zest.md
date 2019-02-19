@@ -313,7 +313,7 @@ public static boolean isLeapYear(GregorianCalendar cal) {
 ### Fuzzing `testCompare()`
 
 ```
-/path/to/jqf/bin/jqf-ei -c .:$(../scripts/classpath.sh) CalendarTest testLeapYear
+/path/to/jqf/bin/jqf-ei -c .:$(../scripts/classpath.sh) CalendarTest testCompare
 ```
 
 You should see a status screen like this:
