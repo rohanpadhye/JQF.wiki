@@ -1,4 +1,4 @@
-This page is a quick reference for those who are already familiar with `junit-quickcheck`. For a tutorial from scratch, see [[Fuzzing with Zest]].
+This page is a quick reference for those who are already familiar with `junit-quickcheck`. For a tutorial that explains generator-based fuzzing from scratch, see [[Fuzzing with Zest]].
 
 JQF builds on [junit-quickcheck](https://github.com/pholser/junit-quickcheck), so do checkout the [junit-quickcheck documentation](https://pholser.github.io/junit-quickcheck/site/0.7) for tips on writing generators for complex types. Let's summarize some of the differences between junit-quickcheck and JQF:
 
