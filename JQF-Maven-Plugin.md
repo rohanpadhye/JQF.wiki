@@ -63,8 +63,8 @@ mvn help:describe -Dplugin=jqf -Ddetail
 
 The most commonly used ones will include:
 
-* `-Dexcludes=<list>`: Comma-separated list of FQN prefixes to exclude from coverage
-      instrumentation.
-* `-Dincludes=<list>`: Comma-separated list of FQN prefixes to forcibly include, even if they
-      match an exclude.
-* `-DlogCoverage=<file>`: Output file to dump coverage info.
+* `-Dexcludes=<list>`: Comma-separated list of fully-qualified class-name prefixes to exclude from coverage
+      instrumentation (e.g. `org.apache.commons`). Default is empty.
+* `-Dincludes=<list>`: Comma-separated list of fully-qualified class-name prefixes to forcibly include, even if they match an exclude (e.g. `org.apache.commons.io`). Default is empty.
+* `-Dtime=<timeout>` (`jqf:fuzz` only): Stop fuzzing after a timeout. Examples of timeouts include `30s`, `60m` or `24h`. Default is empty, implying no timeout.
+* `-DlogCoverage=<file>` (`jqf:repro` only): Output file to dump coverage info (e.g. `coverage.out`). Default is empty, implying no dump file.
