@@ -1,6 +1,6 @@
 # Finding Bugs in Google Closure with Zest
 
-This tutorial walks through the process of fuzzing a non-trivial application: the [Google Closure Compiler](https://developers.google.com/closure/compiler/). The closure compiler optimizes JavaScript source code; therefore, we will write a generator for strings that produces syntactically valid inputs.
+This tutorial walks through the process of fuzzing a non-trivial application: the [Google Closure Compiler](https://developers.google.com/closure/compiler/). The closure compiler optimizes JavaScript source code; therefore, we will write a generator for strings that produces syntactically valid JavaScript inputs.
 
 In this tutorial, we will use the [[JQF Maven Plugin]] to invoke the *Zest* fuzzing engine via Apache Maven. We will also use Maven to resolve dependencies on JQF and Google Closure. This means no installation and no messing with scripts/classpaths! If you prefer not to use Maven, however, check out the [[Zest 101 tutorial|Fuzzing with Zest]] for examples of command-line usage.
 
