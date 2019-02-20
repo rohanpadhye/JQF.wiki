@@ -56,29 +56,6 @@ public class DateFormatterTest {
 
 Here, we test the date formatting logic in the `java.time` package. JQF will generate the `date` and `pattern` automatically. Anything listed in the `throws` clause is assumed to be normal, i.e. we expect those exceptions to be thrown by our code, so they will not be marked as failures. Any other exceptions (e.g. `ArrayIndexOutOfBoundsException` or `NullPointerException`) will be marked as failures.
 
-### [JDK ImageIO - PNG parsing](https://github.com/rohanpadhye/jqf/blob/master/examples/src/test/java/edu/berkeley/cs/jqf/examples/imageio/PngReaderTest.java)
-
-```java
-
-@RunWith(JQF.class)
-public class PngReaderTest {
-    @Fuzz
-    public void read(ImageInputStream input) throws IOException {
-        // Decode image from input stream
-        reader.setInput(input);
-        // Bound dimensions
-        Assume.assumeTrue(reader.getHeight(0) < 1024);
-        Assume.assumeTrue(reader.getWidth(0) < 1024);
-        // Parse PNG
-        reader.read(0);
-    }
-}
-```
-
-JQF generates the `ImageInputStream` automatically (using the registered [ImageInputStreamGenerator](https://github.com/rohanpadhye/jqf/blob/master/examples/src/main/java/edu/berkeley/cs/jqf/examples/imageio/ImageInputStreamGenerator.java)).
-
-If a generated input stream leads to a very large input, the `assume` statements will fail and JQF will discard those inputs. Any exceptions other than `IOException` thrown from the parser are considered failures.
-
 ### [Maven - ModelReader](https://github.com/rohanpadhye/jqf/blob/master/examples/src/test/java/edu/berkeley/cs/jqf/examples/maven/ModelReaderTest.java)
 
 ```java
@@ -99,3 +76,8 @@ public class ModelReaderTest {
 ```
 
 In this example, we test Apache Maven's parsing of the `pom.xml` file. We can either make JQF provide a sequence of characters in an `InputStream`, which is the first variant -- `testWithSequence` -- or we can explicitly provide a generator of valid XML files using the W3C DOM API, the [XmlDocumentGenerator](https://github.com/rohanpadhye/jqf/blob/master/examples/src/main/java/edu/berkeley/cs/jqf/examples/xml/XmlDocumentGenerator.java), and then test the Maven POM parsing in `testWithGenerator`. For the DOM generator, we also provide a dictionary file comprising of literal strings scraped from the `MavenXpp3Reader` class.
+
+
+### [Closure - Compiler](https://github.com/rohanpadhye/jqf/blob/master/examples/src/test/java/edu/berkeley/cs/jqf/examples/closure/CompilerTest.java)
+
+See [[Fuzzing a Compiler]] for an extended tutorial on writing a test driver for the Google Closure Compiler.
