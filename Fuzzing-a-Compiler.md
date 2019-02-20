@@ -501,7 +501,7 @@ import com.pholser.junit.quickcheck.From;
 ...
 ```
 
-Compile the generator and updates test driver:
+Compile the generator and updated test driver:
 
 ```
 mvn test-compile
@@ -534,7 +534,7 @@ Total coverage:       7,686 (11.73% of map)
 Valid coverage:       7,570 (11.55% of map)
 ```
 
-You can repro the failures using the `mvn jqf:repro` goal:
+You can reproduce the failures using the `mvn jqf:repro` goal:
 
 ``` 
 mvn jqf:repro -Dclass=examples.CompilerTest -Dmethod=testWithGenerator -Dinput=target/fuzz-results/examples.CompilerTest/testWithGenerator/failures/id_000000
@@ -559,7 +559,7 @@ while ((l_0)){ while ((l_0)){ if ((l_0)) { break;;var l_0;continue }{ break;var 
 
 We [reported this bug and several others](https://github.com/rohanpadhye/jqf/wiki/Bug-trophy-case#google-closure-compiler) to the project maintainers.
 
-Sometimes the exception messages are sufficient to find the bug. If not, you can always modify your test driver -- in this case `testWithGenerator()` -- to print out the generated program before invoking the compiler. Lastly, if you'd like to perform step-through debugging in your IDE, you can temporarily modify the `@Fuzz` annotation on your test driver to provide a file name to repro:
+Sometimes, the exception messages themselves are sufficient to find the bug. If not, you can always modify your test driver -- in this case `testWithGenerator()` -- to print out the generated input program before invoking the compiler. Lastly, if you'd like to perform step-through debugging in your IDE, you can temporarily modify the `@Fuzz` annotation on your test driver to provide a file name to repro:
 
 ```java    
     @Fuzz(repro='target/fuzz-results/examples.CompilerTest/testWithGenerator/failures/id_000000')
