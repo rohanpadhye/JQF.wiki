@@ -3,9 +3,9 @@ This page is a quick reference for those who are already familiar with `junit-qu
 JQF builds on [junit-quickcheck](https://github.com/pholser/junit-quickcheck), so do checkout the [junit-quickcheck documentation](https://pholser.github.io/junit-quickcheck/site/0.7) for tips on writing generators for complex types. Let's summarize some of the differences between junit-quickcheck and JQF:
 
 - Test methods must be annotated with `@Fuzz` instead of `@Property`. The `@Property` annotation allowed setting several configuration parameters such as the number of trials or the random seed to use; in JQF, we defer the running of the fuzzing loop to a separately configurable front-end. For example, when [[using AFL|Fuzzing with AFL]] as the front-end, the fuzzing loop runs infinitely unless the AFL process is killed by an external user.
-- Test classes must be annotated with `@RunWith(JQF.class)` instead of `@RunWith(JunitQuickcheck.class`). However, class `JQF` extends `JunitQuickcheck`, so a JQF test class can have a mix of JQF `@Fuzz` targets, Quickcheck `@Property` tests and classic Junit `@Test` methods without any arguments. 
+- Test classes must be annotated with `@RunWith(JQF.class)` instead of `@RunWith(JunitQuickcheck.class`). However, class `JQF` extends `JunitQuickcheck`, so a JQF test class can have a mix of JQF `@Fuzz` targets, Quickcheck `@Property` tests, and classic Junit `@Test` methods without any arguments. 
 
-All JQF tests can be part of your standard unit test suite. By default, JQF uses [NoGuidance](https://rohanpadhye.github.io/jqf/apidocs/edu/berkeley/cs/jqf/fuzz/guidance/NoGuidance.html) for 100 trials, which is basically the same as standard quickcheck (i.e. random values without any feedback), and therefore runs very quickly as part of the standard build lifecycle. The same tests can later be run with feedback (see [[fuzzing with Zest]]) if you have more time.
+All JQF tests can be part of your standard unit test suite -- JQF will sample 100 inputs at random every time the unit test suite runs (e.g. as part of `mvn test`). The same tests can be executed with code-coverage feedback for an extended fuzzing session (see [[fuzzing with Zest]]).
 
 ## Adding Dependencies to JQF
 
@@ -98,4 +98,4 @@ public class ModelReaderTest {
 }
 ```
 
-In this example, we test Apache Maven's parsing of the `pom.xml` file. We can either make JQF provide a sequence of characters in an `InputStream`, which is the first variant -- `testWithSequence` -- or we can explicitly provide a generator of valid XML files using the W3C DOM API, the [XmlDocumentGenerator](https://github.com/rohanpadhye/jqf/blob/master/examples/src/main/java/edu/berkeley/cs/jqf/examples/XmlDocumentGenerator.java), and then test the Maven POM parsing in `testWithGenerator`. For the DOM generator, we also provide a dictionary file comprising of literal strings scraped from the `MavenXpp3Reader` class.
+In this example, we test Apache Maven's parsing of the `pom.xml` file. We can either make JQF provide a sequence of characters in an `InputStream`, which is the first variant -- `testWithSequence` -- or we can explicitly provide a generator of valid XML files using the W3C DOM API, the [XmlDocumentGenerator](https://github.com/rohanpadhye/jqf/blob/master/examples/src/main/java/edu/berkeley/cs/jqf/examples/xml/XmlDocumentGenerator.java), and then test the Maven POM parsing in `testWithGenerator`. For the DOM generator, we also provide a dictionary file comprising of literal strings scraped from the `MavenXpp3Reader` class.
