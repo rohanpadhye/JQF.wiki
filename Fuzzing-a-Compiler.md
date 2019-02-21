@@ -144,7 +144,7 @@ mvn test-compile
 We now fuzz for 5 minutes using the [[JQF Maven Plugin]], as follows:
 
 ```
-mvn jqf:fuzz -Dclass=examples.CompilerTest -Dmethod=testWithString -Dtime=5min
+mvn jqf:fuzz -Dclass=examples.CompilerTest -Dmethod=testWithString -Dtime=5m
 ```
 
 You will see a status screen as follows:
