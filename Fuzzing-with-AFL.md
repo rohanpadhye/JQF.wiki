@@ -55,30 +55,30 @@ import org.junit.runner.RunWith;
 @RunWith(JQF.class)
 public class PngTest {
 
-	@Fuzz
+    @Fuzz /* JQF will generate inputs to this method */
     public void testRead(InputStream input)  {
-    	// Create parser
+        // Create parser
         ImageReader reader = ImageIO.getImageReadersByFormatName("png").next();
 
         // Decode image from input stream
         try {
             reader.setInput(ImageIO.createImageInputStream(input));
 
-	        // Bound dimensions to avoid OOM
-	        Assume.assumeTrue(reader.getHeight(0) <= 256);
-	        Assume.assumeTrue(reader.getWidth(0) <= 256);
+            // Bound dimensions to avoid OOM
+            Assume.assumeTrue(reader.getHeight(0) <= 256);
+            Assume.assumeTrue(reader.getWidth(0) <= 256);
 
-	        // Decode first image in the input stream
+            // Decode first image in the input stream
             reader.read(0); 
         } catch (IOException e) {
-        	// This exception signals invalid input and not a test failure
+            // This exception signals invalid input and not a test failure
             Assume.assumeNoException(e);
         }
     }
 }
 ```
 
-Save the above file as **PngTest.java**. You can use `javac` to compile this file as long as you include JQF and all its dependencies on the command-line. JQF ships with a bash script called `classpath.sh` which expands to a list of all JARs that it needs. Compile the above file as follows in bash:
+Save the above file as **PngTest.java**. You can use `javac` to compile this file as long as you include JQF and all its dependencies on the classpath. JQF ships with a bash script called `classpath.sh` which expands to a list of all JARs that it needs. Compile the above file as follows in bash:
 
 ```bash
 javac -cp .:$(jqf/scripts/classpath.sh) PngTest.java # 'jqf' is the directory where JQF is cloned/installed
@@ -110,24 +110,28 @@ jqf/bin/jqf-afl-fuzz -i $AFL_DIR/testcases/images/png/ PngTest testRead
 > Performing pilot run...
 ```
 
-The wrapper first performs a pilot run without AFL to ensure that you have set-up your classpath correctly, that JQF can load your test class, and that the test method is a `public void` method with `@Fuzz` annotations, and that `junit-quickcheck` can find generators for your arguments. If there was any problem, you should see an error message here. Otherwise, if all goes well, you'll see:
+The wrapper first performs a pilot run without AFL to ensure that you have set-up your classpath and test driver correctly. If there was any problem, you should see an error message here. Otherwise, if all goes well, you'll see:
 
 ```
 > Pilot run success! Launching AFL now...
 ```
 
-And then the [AFL status screen](https://github.com/rohanpadhye/jqf/wiki/images/AFL-PngTest.png) as it fuzzes your program. Good luck! AFL will save the inputs that increase code coverage as well as crashes in the directory `fuzz-results` (unless you specify a different output directory using the `-o` option).
+And then the [AFL status screen](http://lcamtuf.coredump.cx/afl/status_screen.txt):
 
-### Parallel mode
+![AFL status screen when fuzzing PngTest](https://github.com/rohanpadhye/jqf/wiki/images/AFL-PngTest.png)
 
-You can also run multiple instances of JQF-AFL in parallel to utilize multiple CPU cores and speed up fuzzing. Run each sequential instance with the option `-S <id>`, where `<id>` is some unique identifier for that instance. For example, the following spaws two parallel instances:
+### Analyzing crashes (and other fuzzed inputs)
+
+You can reproduce one or more inputs found by AFL using the program `jqf-repro`:
 
 ```
-jqf/bin/jqf-afl-fuzz -c tests -S id1 MyTest fuzzthis
-jqf/bin/jqf-afl-fuzz -c tests -S id2 MyTest fuzzthis
+jqf/bin/jqf-repro PngTest testRead fuzz-results/crashes/id:000000*
 ```
 
-You might have to run the above commands in separate terminals/screens. The output for instance `id1` will be in directory `fuzz_results/id1` and so on. Remember that you can change the root output directory with the `-o` option.
+Run the above program without any arguments to see full usage information (e.g. providing custom classpaths).
+
+The repro script will re-execute the test method with the provided inputs, and print exception stacktraces, if any, on the standard error stream. 
+
 
 ### Troubleshooting
 
@@ -137,24 +141,19 @@ You can also use the `-v` option with `jqf-afl-fuzz` to make JQF dump logs of ce
 
 If you cannot see any errors or the error does not seem to be your fault, please open a [GitHub issue](https://github.com/rohanpadhye/jqf/issues).
 
-### Analyzing crashes (and other fuzzed inputs)
+## Advanced
 
-You can reproduce one or more inputs found by AFL using the program `jqf-repro`:
+### Parallel mode
+
+You can also run multiple instances of JQF-AFL in parallel to utilize multiple CPU cores and speed up fuzzing. Run each sequential instance with the option `-S <id>`, where `<id>` is some unique identifier for that instance. For example, the following spaws two parallel instances:
 
 ```
-jqf/bin/jqf-repro -c tests MyTest fuzzThis fuzz-results/crashes/*
+jqf/bin/jqf-afl-fuzz -c tests -S id1 PngTest testRead
+jqf/bin/jqf-afl-fuzz -c tests -S id2 PngTest testRead
 ```
 
-The repro script will re-execute the test method with the provided inputs, and print exception stacktraces, if any, on the standard error stream. 
+You might have to run the above commands in separate terminals/screens. The output for instance `id1` will be in directory `fuzz_results/id1` and so on. Remember that you can change the root output directory with the `-o` option.
 
-If you would like to examine the execution in more detail, you can also modify the `@Fuzz` annotation to specify the input files to repro; this is useful if you want to perform step-through debugging in an IDE such as IntelliJ or Eclipse, as the `@Fuzz` tests can usually be run at the click of a button (since they are JUnit tests).
-
-```java
-@Fuzz(repro="fuzz-results/crashes/id:000001")
-public void fuzzSimple(...) {
-   ...
-}
-```
 
 ## A note on multi-threading
 
