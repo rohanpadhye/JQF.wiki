@@ -570,8 +570,3 @@ Sometimes, the exception messages themselves are sufficient to find the bug. If 
 ```
 
 Once you have specified the input to repro, you can simply run this method as a normal JUnit test in your IDE (e.g. press the run/debug button in IntelliJ).
-
-
-## License
-
-The source code provided in this tutorial can be re-used with the [same license as JQF](https://github.com/rohanpadhye/jqf/blob/master/LICENSE).
