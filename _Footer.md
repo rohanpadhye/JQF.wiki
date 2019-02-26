@@ -1,0 +1,1 @@
+The source code examples in the wiki pages can be freely re-used under the [same license as the rest of JQF](https://github.com/rohanpadhye/jqf/blob/master/LICENSE).
