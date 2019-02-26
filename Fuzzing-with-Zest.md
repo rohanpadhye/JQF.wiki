@@ -245,7 +245,7 @@ To run the [Zest](https://arxiv.org/abs/1812.00078) algorithm, launch the script
 /path/to/jqf/bin/jqf-ei -c .:$(/path/to/jqf/scripts/classpath.sh) CalendarTest testLeapYear
 ```
 
-These scripts are not needed if you are using [[Maven|JQF Maven Plugin]]. 
+These scripts are not needed if you are using the [[JQF Maven Plugin]], which allows you to launch Zest using `mvn jqf:fuzz`.
 
 ### Zest status screen
 Upon launching the above command, you should see a status screen that looks like this:
