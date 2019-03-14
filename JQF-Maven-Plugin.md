@@ -45,12 +45,18 @@ mvn help:describe -Dplugin=jqf -Ddetail
 Once the fuzzing stops due to a timeout or a CTRL+C, you can reproduce a generated input (such as a failure). Run the command:
 
 ```
-mvn jqf:repro -Dclass=<fully-qualified-class-name> -Dmethod=<method-name> -Dinput=<file-name>
+mvn jqf:repro -Dclass=<fully-qualified-class-name> -Dmethod=<method-name> -Dinput=<file-or-directory-name>
 ```
 
 For example,
 ```
 mvn jqf:repro -Dclass=edu.berkeley.cs.jqf.examples.closure.CompilerTest -Dmethod=testWithGenerator -Dinput=target/fuzz-results/edu.berkeley.cs.jqf.examples.closure.CompilerTest/testWithGenerator/corpus/id_000028
+```
+
+or
+
+```
+mvn jqf:repro -Dclass=edu.berkeley.cs.jqf.examples.closure.CompilerTest -Dmethod=testWithGenerator -Dinput=target/fuzz-results/edu.berkeley.cs.jqf.examples.closure.CompilerTest/testWithGenerator/corpus
 ```
 
 # Other Configurations
@@ -67,4 +73,6 @@ The most commonly used ones will include:
       instrumentation (e.g. `org.apache.commons`). Default is empty.
 * `-Dincludes=<list>`: Comma-separated list of fully-qualified class-name prefixes to forcibly include, even if they match an exclude (e.g. `org.apache.commons.io`). Default is empty.
 * `-Dtime=<timeout>` (`jqf:fuzz` only): Stop fuzzing after a timeout. Examples of timeouts include `30s`, `60m` or `24h`. Default is empty, implying no timeout.
+* `-Dblind` (`jqf:fuzz` only): Do not save any inputs during fuzzing. Every input is generated randomly from scratch instead of by mutation. This is equivalent to running only junit-quickcheck, as it does not rely on a feedback-directed search.
 * `-DlogCoverage=<file>` (`jqf:repro` only): Output file to dump coverage info (e.g. `coverage.out`). Default is empty, implying no dump file.
+
