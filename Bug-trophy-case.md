@@ -1,10 +1,9 @@
-![42 bugs found](https://img.shields.io/badge/bugs%20found-42-blue.svg) ![5 security issues](https://img.shields.io/badge/security%20issues-5-red.svg)
+![42 bugs found](https://img.shields.io/badge/bugs%20found-42-blue.svg) ![4 security issues](https://img.shields.io/badge/security%20issues-4-red.svg)
 
 This is a list of new bugs found in open-source software using JQF. Feel free to add to this list if you find anything new using JQF.
 
 ## OpenJDK
 
-- [**CVE-2018-3214**](https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2018-3214): Endless Loop in RiffReader ([discovered by Tobias Ospelt](https://www.oracle.com/technetwork/security-advisory/cpuoct2018-4428296.html))
 - [JDK-8190332](https://bugs.openjdk.java.net/browse/JDK-8190332): PngReader throws NegativeArraySizeException when width is too large
 - [JDK-8190511](https://bugs.openjdk.java.net/browse/JDK-8190511): PngReader throws OutOfMemoryError for very small malformed PNGs
 - [JDK-8190512](https://bugs.openjdk.java.net/browse/JDK-8190512): PngReader throws undocumented IllegalArgumentException: "Empty Region" instead of IOException for malformed images with negative dimensions
@@ -35,7 +34,7 @@ This is a list of new bugs found in open-source software using JQF. Feel free to
 - [mozilla/rhino#410](https://github.com/mozilla/rhino/issues/410): NullPointerException in BodyCodeGen
 
 ## Apache Commons
-
+- [COLLECTIONS-714](https://issues.apache.org/jira/browse/COLLECTIONS-714): PatriciaTrie ignores trailing null characters in keys
 - [COMPRESS-424](https://issues.apache.org/jira/browse/COMPRESS-424): BZip2CompressorInputStream throws ArrayIndexOutOfBoundsException(s) when decompressing malformed input
 - [LANG-1385](https://issues.apache.org/jira/browse/LANG-1385): StringIndexOutOfBoundsException in NumberUtils.createNumber
 - [**CVE-2018-11771**](https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2018-11771): Infinite Loop in Commons-Compress ZipArchiveInputStream ([found by Tobias Ospelt](https://modzero.ch/modlog/archives/2018/09/20/java_bugs_with_and_without_fuzzing/index.html))
