@@ -1,4 +1,6 @@
-The JQF maven plugin allows you to fuzz your JQF tests without having to clone the JQF repo and run shell scripts. Once you have [[written a JQF test|Writing a JQF test]] using the Maven dependency on `jqf-fuzz` for the API, you are ready to use the plugin.
+The JQF maven plugin allows you to fuzz your programs simply using the command `mvn jqf:fuzz`. This means that you do not have to clone the JQF repo and run shell scripts. Once you have [[written a JQF test|Writing a JQF test]] using a dependency on [`jqf-fuzz`](https://mvnrepository.com/artifact/edu.berkeley.cs.jqf/jqf-fuzz) for the API, you are ready to use the plugin.
+
+**Note**: The JQF Maven Plugin launches the Zest engine by default.
 
 # Setup
 
@@ -10,13 +12,13 @@ Add this in your `pom.xml` file:
         <plugin>
             <groupId>edu.berkeley.cs.jqf</groupId>
             <artifactId>jqf-maven-plugin</artifactId>
-            <version>1.0</version>
+            <version>1.1</version>
         </plugin>
     </plugins>
 </build>
 ```
 
-Note: You may want to double-check what is the [latest released version](https://github.com/rohanpadhye/jqf/releases/latest), since this wiki page may go out of date. Use the version string after the prefix "jqf-" (e.g. if the release is "jqf-1.0" then use "1.0" as version).
+Note: You may want to double-check what is the [latest released version](https://github.com/rohanpadhye/jqf/releases/latest), since this wiki page may go out of date. Use the version string after the prefix "jqf-" (e.g. if the release is "jqf-1.1" then use "1.1" as version).
 
 # Fuzzing
 
