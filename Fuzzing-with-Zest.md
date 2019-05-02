@@ -237,12 +237,12 @@ You might see an error message like `Assumption is too strong; too many inputs d
 
 ## Step 5: Fuzz with Zest
 
-To run the [Zest](https://arxiv.org/abs/1812.00078) algorithm, launch the script `jqf-ei` from the `bin` directory in the JQF repository, and provide the name of the class and method that needs to be tested on the command-line. Note that this script configures the classpath using the `-c` option; use the `classpath.sh` script as before to include the JQF classes and their dependencies.
+To run the [Zest](https://arxiv.org/abs/1812.00078) algorithm, launch the script `jqf-zest` from the `bin` directory in the JQF repository, and provide the name of the class and method that needs to be tested on the command-line. Note that this script configures the classpath using the `-c` option; use the `classpath.sh` script as before to include the JQF classes and their dependencies.
 
 ### Fuzzing `testLeapYear()`
 
 ```
-/path/to/jqf/bin/jqf-ei -c .:$(/path/to/jqf/scripts/classpath.sh) CalendarTest testLeapYear
+/path/to/jqf/bin/jqf-zest -c .:$(/path/to/jqf/scripts/classpath.sh) CalendarTest testLeapYear
 ```
 
 These scripts are not needed if you are using the [[JQF Maven Plugin]], which allows you to launch Zest using `mvn jqf:fuzz`.
@@ -267,7 +267,7 @@ Total coverage:       8 (0.01% of map)
 Valid coverage:       6 (0.01% of map)
 ```
 
-This screen indicates the method that is being fuzzed, the directory where the results of fuzzing will be stored (this can be overriden using an extra command-line argument to `jqf-ei`), and various statistics about the fuzzing process. For example, in 5 seconds, Zest has produced over 5,800 inputs at an average of 1,000+ inputs per second. Of these, 271 are *valid*, which means that they passed all the `assumeTrue()` statements in our test driver -- in our case, it means that 4.63% of the generated inputs fell on February 29. This is great because the probability of a randomly generated date falling on February 29 is less than 0.3%! Zest's [validity fuzzing](https://arxiv.org/abs/1812.00078) algorithm allows it to generate a higher proportion of valid inputs than would be possible using uniform random sampling.
+This screen indicates the method that is being fuzzed, the directory where the results of fuzzing will be stored (this can be overriden using an extra command-line argument to `jqf-zest`), and various statistics about the fuzzing process. For example, in 5 seconds, Zest has produced over 5,800 inputs at an average of 1,000+ inputs per second. Of these, 271 are *valid*, which means that they passed all the `assumeTrue()` statements in our test driver -- in our case, it means that 4.63% of the generated inputs fell on February 29. This is great because the probability of a randomly generated date falling on February 29 is less than 0.3%! Zest's [validity fuzzing](https://arxiv.org/abs/1812.00078) algorithm allows it to generate a higher proportion of valid inputs than would be possible using uniform random sampling.
 
 The status screen also shows how many branches have been exercised in our application by all inputs ("Total coverage") and by valid inputs ("Valid coverage". These numbers include the implicit branches introduced by `assume`/`assert`. Since our test was tiny, the total number of branches is quite small. If you are fuzzing a complex application [[like a compiler or web server|Fuzzing a compiler]], this number is usually in the *thousands*. 
 
@@ -313,7 +313,7 @@ public static boolean isLeapYear(GregorianCalendar cal) {
 ### Fuzzing `testCompare()`
 
 ```
-/path/to/jqf/bin/jqf-ei -c .:$(/path/to/jqf/scripts/classpath.sh) CalendarTest testCompare
+/path/to/jqf/bin/jqf-zest -c .:$(/path/to/jqf/scripts/classpath.sh) CalendarTest testCompare
 ```
 
 You should see a status screen like this:
