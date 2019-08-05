@@ -15,7 +15,7 @@ JQF's integration with AFL has been tested on MacOS and Ubuntu, though it should
 The most common way to get started with JQF is to type in `bash`:
 ```bash
 # Clone and build AFL
-git clone https://github.com/mcarpenter/afl && (cd afl && make)
+git clone https://github.com/google/afl && (cd afl && make)
 
 # Set AFL directory location
 export AFL_DIR=$(pwd)/afl
