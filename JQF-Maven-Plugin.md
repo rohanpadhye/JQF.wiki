@@ -77,4 +77,5 @@ The most commonly used ones will include:
 * `-Dtime=<timeout>` (`jqf:fuzz` only): Stop fuzzing after a timeout. Examples of timeouts include `30s`, `60m` or `24h`. Default is empty, implying no timeout.
 * `-Dblind` (`jqf:fuzz` only): Do not save any inputs during fuzzing. Every input is generated randomly from scratch instead of by mutation. This is equivalent to running only junit-quickcheck, as it does not rely on a feedback-directed search.
 * `-DlogCoverage=<file>` (`jqf:repro` only): Output file to dump coverage info (e.g. `coverage.out`). Default is empty, implying no dump file.
+* `-DprintArgs` (`jqf:repro` only): Print arguments to test method, after running the input file through junit-quickcheck generators (if any), before running the test method. Arguments are serialized by calling the `toString()` method on each argument object.
 
