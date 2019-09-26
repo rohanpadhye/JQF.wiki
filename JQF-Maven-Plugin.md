@@ -75,6 +75,7 @@ The most commonly used ones will include:
       instrumentation (e.g. `org.apache.commons`). Default is empty.
 * `-Dincludes=<list>`: Comma-separated list of fully-qualified class-name prefixes to forcibly include, even if they match an exclude (e.g. `org.apache.commons.io`). Default is empty.
 * `-Dtime=<timeout>` (`jqf:fuzz` only): Stop fuzzing after a timeout. Examples of timeouts include `30s`, `60m` or `24h`. Default is empty, implying no timeout.
+* `-DrunTimeout=<timeout>`: Sets a timeout on a single trial. This is useful for catching tests that may hang in infinite or very long loops.
 * `-Dblind` (`jqf:fuzz` only): Do not save any inputs during fuzzing. Every input is generated randomly from scratch instead of by mutation. This is equivalent to running only junit-quickcheck, as it does not rely on a feedback-directed search.
 * `-DlogCoverage=<file>` (`jqf:repro` only): Output file to dump coverage info (e.g. `coverage.out`). Default is empty, implying no dump file.
 * `-DprintArgs` (`jqf:repro` only): Print arguments to test method, after running the input file through junit-quickcheck generators (if any), before running the test method. Arguments are serialized by calling the `toString()` method on each argument object.
