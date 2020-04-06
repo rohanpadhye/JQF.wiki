@@ -61,22 +61,30 @@ or
 mvn jqf:repro -Dclass=edu.berkeley.cs.jqf.examples.closure.CompilerTest -Dmethod=testWithGenerator -Dinput=target/fuzz-results/edu.berkeley.cs.jqf.examples.closure.CompilerTest/testWithGenerator/corpus
 ```
 
-# Other Configurations
+# Configuration Options
 
-To list all the configuration options supported by the JQF Maven Plugin, run:
+To list all the flags supported by the JQF Maven Plugin, run:
 
 ```
 mvn help:describe -Dplugin=jqf -Ddetail
 ```
 
-The most commonly used ones will include:
+## Flags common to `jqf:fuzz` and `jqf:repro`
 
 * `-Dexcludes=<list>`: Comma-separated list of fully-qualified class-name prefixes to exclude from coverage
       instrumentation (e.g. `org.apache.commons`). Default is empty.
 * `-Dincludes=<list>`: Comma-separated list of fully-qualified class-name prefixes to forcibly include, even if they match an exclude (e.g. `org.apache.commons.io`). Default is empty.
-* `-Dtime=<timeout>` (`jqf:fuzz` only): Stop fuzzing after a timeout. Examples of timeouts include `30s`, `60m` or `24h`. Default is empty, implying no timeout.
+
+## Flags only supported by `jqf:fuzz`
+
+* `-Dtime=<timeout>`: Stop fuzzing after a timeout. Examples of timeouts include `30s`, `60m` or `24h`. Default is empty, implying no timeout.
 * `-DrunTimeout=<timeout>`: Sets a timeout on a single trial. This is useful for catching tests that may hang in infinite or very long loops.
-* `-Dblind` (`jqf:fuzz` only): Do not save any inputs during fuzzing. Every input is generated randomly from scratch instead of by mutation. This is equivalent to running only junit-quickcheck, as it does not rely on a feedback-directed search.
-* `-DlogCoverage=<file>` (`jqf:repro` only): Output file to dump coverage info (e.g. `coverage.out`). Default is empty, implying no dump file.
-* `-DprintArgs` (`jqf:repro` only): Print arguments to test method, after running the input file through junit-quickcheck generators (if any), before running the test method. Arguments are serialized by calling the `toString()` method on each argument object.
+* `-Dblind`: Do not save any inputs during fuzzing. Every input is generated randomly from scratch instead of by mutation. This is equivalent to running only junit-quickcheck, as it does not rely on a feedback-directed search.
+* `-DnoCov`: Do not instrument classes for code coverage. This flag only makes sense with when `-Dblind` is also enabled, since coverage-guided fuzzing cannot work without instrumentation. When this flag is set, the speed at which inputs are generated is significantly higher for blind fuzzing, but no coverage numbers are reported on the status screen.
+* `-DsaveAll`: Save ALL inputs ever generated during fuzzing in a subdirectory called `all` in the output directory. This flag will lead to a very large number of files being created, and could potentially slow down the fuzzing throughput.
+
+## Flags only supported by `jqf:repro`
+
+* `-DlogCoverage=<file>`: Output file to dump coverage info (e.g. `coverage.out`). Default is empty, implying no dump file.
+* `-DprintArgs`: Print arguments to test method, after running the input file through junit-quickcheck generators (if any), before running the test method. Arguments are serialized by calling the `toString()` method on each argument object.
 
