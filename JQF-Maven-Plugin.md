@@ -82,6 +82,9 @@ mvn help:describe -Dplugin=jqf -Ddetail
 * `-Dblind`: Do not save any inputs during fuzzing. Every input is generated randomly from scratch instead of by mutation. This is equivalent to running only junit-quickcheck, as it does not rely on a feedback-directed search.
 * `-DnoCov`: Do not instrument classes for code coverage. This flag only makes sense with when `-Dblind` is also enabled, since coverage-guided fuzzing cannot work without instrumentation. When this flag is set, the speed at which inputs are generated is significantly higher for blind fuzzing, but no coverage numbers are reported on the status screen.
 * `-DsaveAll`: Save ALL inputs ever generated during fuzzing in a subdirectory called `all` in the output directory. This flag will lead to a very large number of files being created, and could potentially slow down the fuzzing throughput.
+* `-Dquiet`: Do not show status screen while fuzzing.
+* `-Dtarget=<dir>`: Change the root directory for results (default: `target`)
+* `-Dout=<dir>`: Name of subdirectory for storing results (default: `fuzz-results/$TARGET_CLASS/$TARGET_METHOD`.
 
 ## Flags only supported by `jqf:repro`
 
