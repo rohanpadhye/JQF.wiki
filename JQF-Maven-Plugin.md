@@ -90,4 +90,4 @@ mvn help:describe -Dplugin=jqf -Ddetail
 
 * `-DlogCoverage=<file>`: Output file to dump coverage info (e.g. `coverage.out`). Default is empty, implying no dump file.
 * `-DprintArgs`: Print arguments to test method, after running the input file through junit-quickcheck generators (if any), before running the test method. Arguments are serialized by calling the `toString()` method on each argument object.
-
+* `-DdumpArgs=<dir>`: Like `-DprintArgs`, but writes out generated arguments (converted to strings) in files in the given directory. A suffix of `.<idx>` is added to the basename of the repro'd input file, where `<idx>` is the index of the argument in the test method (e.g. `foo.0` is the first generated argument when repro'ing an execution with saved input `foo`).
