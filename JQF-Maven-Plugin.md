@@ -12,13 +12,13 @@ Add this in your `pom.xml` file:
         <plugin>
             <groupId>edu.berkeley.cs.jqf</groupId>
             <artifactId>jqf-maven-plugin</artifactId>
-            <version>1.2</version>
+            <version>1.6</version>
         </plugin>
     </plugins>
 </build>
 ```
 
-Note: You may want to double-check what is the [latest released version](https://github.com/rohanpadhye/jqf/releases/latest), since this wiki page may go out of date. Use the version string after the prefix "jqf-" (e.g. if the release is "jqf-1.2" then use "1.2" as version).
+Note: You may want to double-check what is the [latest released version](https://github.com/rohanpadhye/jqf/releases/latest), since this wiki page may go out of date. Use the version string after the prefix "jqf-" (e.g. if the release is "jqf-1.X" then use "1.X" as version).
 
 # Fuzzing
 
