@@ -29,12 +29,12 @@ JQF is in Maven central, so you can just depend on the `jqf-fuzz` artifact as fo
         <dependency>
             <groupId>edu.berkeley.cs.jqf</groupId>
             <artifactId>jqf-fuzz</artifactId>
-            <version>1.0</version>
+            <version>1.6</version>
         </dependency>
     </dependencies>
 ```
 
-Note: You may want to double-check what is the [latest released version](https://github.com/rohanpadhye/jqf/releases/latest), since this wiki page may go out of date. Use the version string after the prefix "jqf-" (e.g. if the release is "jqf-1.0" then use "1.0" as version).
+Note: You may want to double-check what is the [latest released version](https://github.com/rohanpadhye/jqf/releases/latest), since this wiki page may go out of date. Use the version string after the prefix "jqf-" (e.g. if the release is "jqf-1.X" then use "1.X" as version).
 
 ## Sample tests
 
