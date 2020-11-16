@@ -42,7 +42,7 @@ Save the following file as **pom.xml**:
             <groupId>edu.berkeley.cs.jqf</groupId>
             <artifactId>jqf-fuzz</artifactId>
             <!-- confirm the latest version at: https://mvnrepository.com/artifact/edu.berkeley.cs.jqf -->
-            <version>1.1</version> 
+            <version>1.6</version> 
             <scope>test</scope>
         </dependency>
 
