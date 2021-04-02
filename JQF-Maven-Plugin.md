@@ -84,7 +84,8 @@ mvn help:describe -Dplugin=jqf -Ddetail
 * `-DsaveAll`: Save ALL inputs ever generated during fuzzing in a subdirectory called `all` in the output directory. This flag will lead to a very large number of files being created, and could potentially slow down the fuzzing throughput.
 * `-Dquiet`: Do not show status screen while fuzzing.
 * `-Dtarget=<dir>`: Change the root directory for results (default: `target`)
-* `-Dout=<dir>`: Name of subdirectory for storing results (default: `fuzz-results/$TARGET_CLASS/$TARGET_METHOD`.
+* `-Dout=<dir>`: Name of subdirectory (within `target`) for storing results (default: `fuzz-results/$TARGET_CLASS/$TARGET_METHOD`).
+* `-Din=<dir>`: Name of directory containing inputs to initialize the fuzzing queue with. Can be used for seed inputs or for resuming a fuzzing session. Default is empty, meaning fuzzing starts with randomly generated seed inputs.
 
 ## Flags only supported by `jqf:repro`
 
