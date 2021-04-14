@@ -29,7 +29,7 @@ JQF is in Maven central, so you can just depend on the `jqf-fuzz` artifact as fo
         <dependency>
             <groupId>edu.berkeley.cs.jqf</groupId>
             <artifactId>jqf-fuzz</artifactId>
-            <version>1.6</version>
+            <version>1.7</version>
         </dependency>
     </dependencies>
 ```
