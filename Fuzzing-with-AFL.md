@@ -95,7 +95,7 @@ Options:
   -i AFL_INPUT_DIR   Seed inputs for AFL (default is a few seeds of random data)
   -o AFL_OUTPUT_DIR  Where AFL should save fuzz results (default is './fuzz-results')
   -x AFL_DICT        Provide a dictionary to AFL (default is no dictionary)
-  -S SLAVE_ID        A unique identifier when running in parallel mode
+  -S WORKER_ID       A unique identifier when running in parallel mode
   -T AFL_TITLE       Customize title banner (default is TEST_CLASS#TEST_METHOD)
   -m MEM_LIMIT       Set a memory limit in MB (default is 8192)
   -t TIMEOUT         Set a single-run timeout in milliseconds (default is 10000)
