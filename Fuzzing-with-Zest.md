@@ -6,7 +6,7 @@ This is a basic tutorial that demonstrates how to fuzz a toy program with *tens*
 
 ## Requirements
 
-For this tutorial, you will need: Java 8+, Apache Maven (to build JQF), Bash (to launch fuzzing scripts). This tutorial has been tested on MacOS and Ubuntu Linux. It may also work on Windows under Cygwin or Git bash.
+For this tutorial, you will need: Java 9+, Apache Maven (to build JQF), Bash (to launch fuzzing scripts). This tutorial has been tested on MacOS and Ubuntu Linux. It may also work on Windows under Cygwin or Git bash.
 
 ## Step 0: Build JQF
 
