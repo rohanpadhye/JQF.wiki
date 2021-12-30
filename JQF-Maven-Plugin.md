@@ -18,7 +18,7 @@ Add this in your `pom.xml` file:
 </build>
 ```
 
-Note: You may want to double-check what is the [latest released version](https://github.com/rohanpadhye/jqf/releases/latest), since this wiki page may go out of date. Use the version string after the prefix "jqf-" (e.g. if the release is "jqf-1.X" then use "1.X" as version).
+Note: You may want to double-check what is the [latest released version](https://github.com/rohanpadhye/JQF/tags), since this wiki page may go out of date. Use the version string after the prefix "jqf-" (e.g. if the release is "jqf-1.X" then use "1.X" as version).
 
 # Fuzzing
 
