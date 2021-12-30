@@ -12,7 +12,7 @@ Add this in your `pom.xml` file:
         <plugin>
             <groupId>edu.berkeley.cs.jqf</groupId>
             <artifactId>jqf-maven-plugin</artifactId>
-            <version>1.7</version>
+            <version>1.8</version>
         </plugin>
     </plugins>
 </build>
