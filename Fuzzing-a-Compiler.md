@@ -42,7 +42,7 @@ Save the following file as **pom.xml**:
             <groupId>edu.berkeley.cs.jqf</groupId>
             <artifactId>jqf-fuzz</artifactId>
             <!-- confirm the latest version at: https://mvnrepository.com/artifact/edu.berkeley.cs.jqf -->
-            <version>1.7</version> 
+            <version>1.8</version> 
             <scope>test</scope>
         </dependency>
 
@@ -50,7 +50,7 @@ Save the following file as **pom.xml**:
         <dependency>
             <groupId>com.pholser</groupId>
             <artifactId>junit-quickcheck-generators</artifactId>
-            <version>0.8</version>
+            <version>1.0</version>
             <scope>test</scope>
         </dependency>
 
@@ -63,7 +63,7 @@ Save the following file as **pom.xml**:
                 <groupId>edu.berkeley.cs.jqf</groupId>
                 <artifactId>jqf-maven-plugin</artifactId>
                 <!-- confirm the latest version at: https://mvnrepository.com/artifact/edu.berkeley.cs.jqf -->
-                <version>1.6</version>
+                <version>1.8</version>
             </plugin>
         </plugins>
     </build>
